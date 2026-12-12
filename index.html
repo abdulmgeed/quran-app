@@ -33,6 +33,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .lang{min-height:40px;border-radius:20px;border:1px solid rgba(227,199,125,.5);background:var(--navy);color:#f4ecd8;padding:0 8px;font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>try{const t=JSON.parse(localStorage.getItem("rq_theme")||"null");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 
@@ -48,6 +49,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 <header class="top"><div class="wrap">
   <button class="back" id="back" hidden>→ الرئيسية</button>
   <a class="brand" href="#home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 4a11 11 0 1 0 9 17A9 9 0 1 1 15 4z" fill="#e3c77d"/></svg><span class="bt">رحلتي مع القرآن</span></a>
+  <button class="lang" id="themeBtn" type="button" style="min-width:40px;cursor:pointer;font-size:17px" aria-label="النمط: تلقائي" title="النمط: تلقائي">◐</button>
   <select class="lang" id="langSel" aria-label="Language" data-noi18n><option value="ar">العربية</option><option value="en">English</option><option value="ur">اردو</option><option value="bn">বাংলা</option></select>
   <span class="pill" title="أيام متتالية فيها نشاط"><b id="streak">٠</b><i style="font-style:normal">يوم متتالٍ</i></span>
 </div></header>
@@ -732,6 +734,10 @@ document.addEventListener('change',e=>{
 
 $('foot').innerHTML=`<p style="margin:0 0 8px;font-size:15px;color:var(--ink)">أعدّه: <b>مسلم في طريق الهداية</b> — نسأل الله القبول.</p><b>المصادر</b><br>نص المصحف بالرسم العثماني (رواية حفص) من <a href="https://quranenc.com/ar/home">موسوعة القرآن الكريم QuranEnc</a> عبر حزمة quran-json. التفسير الميسّر من إعداد نخبة من أساتذة التفسير في <a href="https://qurancomplex.gov.sa/">مجمع الملك فهد لطباعة المصحف الشريف</a>، عبر بيانات <a href="https://qul.tarteel.ai/resources/tafsir/38">QUL</a>. ترقيم الصفحات والأجزاء على مصحف المدينة من حزمة quran-meta. التلاوة آية بآية بصوت الشيخ علي جابر من <a href="https://everyayah.com/">EveryAyah</a>. يُحفظ تقدّمك على هذا الجهاز فقط.<br><button class="fbtn" id="fbOpen">✉ أرسل ملاحظة أو مشكلة</button>`;
 streak();
+{const TH=['auto','light','dark'],IC={auto:'◐',light:'☀',dark:'☾'},LB={auto:'النمط: تلقائي',light:'النمط: نهاري',dark:'النمط: ليلي'};
+ const ap=t=>{if(t==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;const b=$('themeBtn');b.textContent=IC[t];const l=I(LB[t]);b.setAttribute('aria-label',l);b.title=l;const m=document.querySelector('meta[name=theme-color]');if(m)m.content='#14204a'};
+ let th=store.get('theme','auto');if(!TH.includes(th))th='auto';ap(th);
+ $('themeBtn').addEventListener('click',()=>{th=TH[(TH.indexOf(th)+1)%3];store.set('theme',th);ap(th);toast(I(LB[th]))})}
 $('langSel').value=LANG;$('langSel').addEventListener('change',e=>{store.set('lang',e.target.value);const u=new URL(location.href);u.searchParams.delete('lang');location.href=u.pathname+u.hash;setTimeout(()=>location.reload(),50)});
 (async()=>{
   try{
