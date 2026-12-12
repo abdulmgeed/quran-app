@@ -150,6 +150,15 @@ body.playing{padding-bottom:84px}
 .mbox label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
 .mbox textarea,.mbox input,.mbox select{width:100%;font-size:16px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
 .mbox textarea{min-height:130px;resize:vertical}
+.stgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px;margin:14px 0}
+.stc{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:#fffaf0;border:2px solid #f0d9ae;color:#3b2a14;cursor:pointer;text-align:start;padding:0;font:inherit}
+.stc svg{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.stc span{padding:10px 14px 12px;font-weight:800;font-size:18px}.stc small{display:block;font-weight:400;font-size:14px;color:#8a6a3a}
+.sthero{border-radius:22px;overflow:hidden;border:2px solid #f0d9ae;margin:10px 0}.sthero svg{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.scene{position:relative;background:#fffaf0;color:#2d2216;border:2px solid #f0d9ae;border-radius:20px;padding:16px 18px 14px;margin:14px 0}
+.scene .sn{position:absolute;top:-14px;right:16px;background:#c98a2e;color:#fff;border-radius:14px;padding:0 12px;font-weight:800;font-size:15px;line-height:28px}
+.scene p.st{font-size:clamp(19px,4.4vw,22px);line-height:1.8;margin:8px 0 10px;font-weight:500}
+.les{background:#eaf6f1;color:#1d4a3f;border-radius:18px;padding:14px 18px;margin:14px 0}.les h3{margin:0 0 6px}.les li{margin:4px 0;font-size:18px}
 .toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--navy);color:#f4ecd8;padding:10px 18px;border-radius:20px;font-size:15px;z-index:9}
 </style>
 <footer class="wrap foot" id="foot"></footer>
@@ -217,12 +226,13 @@ const ART={
  prophets:()=>`<svg viewBox="0 0 320 220" aria-hidden="true">${DEF}<rect width="320" height="220" fill="url(#nv)"/>${Array.from({length:26},(_,i)=>`<circle cx="${(i*67)%300+10}" cy="${(i*37)%110+12}" r="${i%3?0.9:1.5}" fill="#fff" opacity=".8"/>`).join('')}<circle cx="96" cy="62" r="34" fill="#f6e7b8"/><circle cx="112" cy="54" r="30" fill="#1b2756"/><path d="M0 160 Q120 112 320 140 V220 H0Z" fill="#1a2550"/><path d="M150 176 Q120 156 170 146 Q210 138 196 124" stroke="#cdb98a" stroke-width="5" fill="none" stroke-linecap="round"/>${lantern(222,138,.75)}${lantern(126,160,.75)}${border('#e3c77d')}${T1('قصص الأنبياء في القرآن',200,'#f4ecd8',19)}</svg>`,
  ret:()=>`<svg viewBox="0 0 320 220" aria-hidden="true">${DEF}<rect width="320" height="220" fill="#f3d9a8"/><circle cx="250" cy="70" r="44" fill="url(#gl)"/><path d="M0 120 Q90 80 180 110 T320 100 V220 H0Z" fill="#8fb36d"/><path d="M0 160 Q120 120 320 150 V220 H0Z" fill="url(#hl)"/><g transform="translate(240 82)"><rect x="-26" y="0" width="52" height="30" fill="#efe3c6"/><path d="M-20 0 Q0 -30 20 0Z" fill="#2f5d4c"/><rect x="30" y="-28" width="6" height="58" fill="#efe3c6"/><path d="M-6 30v-14a6 6 0 0 1 12 0v14" fill="#7a5a2a"/></g><path d="M120 220 Q150 190 120 172 Q96 156 160 140 Q210 126 236 112" stroke="#e9d7ad" stroke-width="9" fill="none" stroke-linecap="round"/>${border('#fff')}${T1('هل تشعر بالبعد عن الله؟',48,'#2a2414',19)}${T1('طريق العودة يبدأ بآية',72,'#7a5a1d',14)}</svg>`,
  ramadan:()=>`<svg viewBox="0 0 320 220" aria-hidden="true">${DEF}<rect width="320" height="220" fill="#f6ecd8"/><circle cx="64" cy="100" r="22" fill="#e3c77d"/><circle cx="74" cy="93" r="20" fill="#f6ecd8"/>${rehal(150,150,1,true)}${lantern(262,126,1.3)}<g transform="translate(250 180)"><circle r="16" fill="#f4ead2" stroke="#a87d1e" stroke-width="3"/><path d="M0 0V-10M0 0l7 4" stroke="#1b1d2a" stroke-width="2"/></g>${border()}${T1('استعد لرمضان مع القرآن',46,'#2a2414',20)}${T1('خطة ختمة بالصفحات',70,'#8a6a1d',14)}</svg>`,
+ stories:()=>`<svg viewBox="0 0 320 220" aria-hidden="true">${DEF}<rect width="320" height="220" fill="#fdeccf"/>${SA.cave(1)}${border('#c98a2e')}${T1('قصص القرآن للأطفال',46,'#6b3a0a',21)}${T1('مشاهد مصوّرة وآيات ودروس',72,'#9b5a14',14)}</svg>`,
  kids:()=>`<svg viewBox="0 0 320 220" aria-hidden="true">${DEF}<rect width="320" height="220" fill="#dff1ec"/><circle cx="60" cy="60" r="30" fill="#ffe08a"/>${[[250,48,9],[282,86,6],[214,30,5],[40,150,6],[286,150,8]].map(([x,y,r])=>`<path transform="translate(${x} ${y}) scale(${r/10})" d="M0-10L3-3L10-3L4 2L6 9L0 5L-6 9L-4 2L-10-3L-3-3Z" fill="#f2b53a"/>`).join('')}<path d="M0 170 Q160 140 320 170V220H0Z" fill="#9fd6c4"/>${rehal(160,150,1,true)}<g transform="translate(250 120)"><circle r="16" fill="#ff8f70"/><path d="M-8 2a8 7 0 0 0 16 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="-5" cy="-4" r="2" fill="#fff"/><circle cx="5" cy="-4" r="2" fill="#fff"/></g>${border('#2f8f7a')}${T1('حفظ القرآن للأطفال',46,'#1d5c4f',22)}${T1('اسمع، ردّد، واجمع النجوم',72,'#b9781a',14)}</svg>`,
  hifz:()=>`<svg viewBox="0 0 320 220" aria-hidden="true">${DEF}<rect width="320" height="220" fill="#f8e6e2"/><path d="M0 160h320v60H0z" fill="#e9c9c2"/>${rehal(118,158,1.05,false)}<g transform="translate(214 100)"><rect width="78" height="74" rx="8" fill="#fff" stroke="#c78a8a"/><rect width="78" height="18" rx="8" fill="#9b2f45"/>${Array.from({length:12},(_,i)=>`<rect x="${8+(i%4)*17}" y="${26+Math.floor(i/4)*15}" width="12" height="10" rx="2" fill="${i<7?'#c9a24a':'#efd9d6'}"/>`).join('')}</g>${border('#c78a8a')}${T1('برنامج حفظ القرآن لمدة سنة',46,'#7a1f34',18)}${T1('ورد يومي مع المراجعة',70,'#9b6a3a',14)}</svg>`
 };
 
 /* ---------- الرئيسية ---------- */
-const SECS=[['complete','أكمل الآية','اختبر حفظك: أكمل الآية، الآية التالية، رتّب الكلمات'],['know','اختبر معرفتك بالقرآن','أسئلة موثّقة عن سور القرآن وآياته'],['daily','آية واحدة يوميًا بمعناها','مع التفسير الميسّر'],['prophets','قصص الأنبياء في القرآن','٢٥ نبيًّا بآياتهم وتفسيرها'],['ret','هل تشعر بالبعد عن الله؟','١٦ آية في الرحمة والتوبة، خطوة خطوة'],['ramadan','استعد لرمضان مع القرآن','خطة ختمة بالصفحات وتتبّع يومي'],['hifz','برنامج حفظ القرآن لمدة سنة','ورد يومي ومراجعة قريبة وبعيدة'],['kids','حفظ القرآن للأطفال','آية آية مع التكرار والترديد خلف الشيخ']];
+const SECS=[['complete','أكمل الآية','اختبر حفظك: أكمل الآية، الآية التالية، رتّب الكلمات'],['know','اختبر معرفتك بالقرآن','أسئلة موثّقة عن سور القرآن وآياته'],['daily','آية واحدة يوميًا بمعناها','مع التفسير الميسّر'],['prophets','قصص الأنبياء في القرآن','٢٥ نبيًّا بآياتهم وتفسيرها'],['ret','هل تشعر بالبعد عن الله؟','١٦ آية في الرحمة والتوبة، خطوة خطوة'],['ramadan','استعد لرمضان مع القرآن','خطة ختمة بالصفحات وتتبّع يومي'],['hifz','برنامج حفظ القرآن لمدة سنة','ورد يومي ومراجعة قريبة وبعيدة'],['kids','حفظ القرآن للأطفال','آية آية مع التكرار والترديد خلف الشيخ'],['stories','قصص القرآن للأطفال','١١ قصة بالآيات والتلاوة والدروس']];
 function home(){
   const P=store.get('hifz',null);let today='';
   if(P&&P.dates){const i=P.dates.indexOf(dkey());if(i>=0)today=`ورد الحفظ اليوم يبدأ من ${esc(refShort(pageRange(P.days[i][0])[0]))} — اليوم ${ar(i+1)} من ${ar(P.days.length)}`}
@@ -442,6 +452,129 @@ function hifzView(){
   if($('hQuizAll'))$('hQuizAll').onclick=()=>goQuiz('r:'+ma+'-'+mb,'ما حفظته');
   $('hReset').onclick=()=>{$('hConfirm').innerHTML=`<div class="fb no">سيُحذف تقدّمك في البرنامج. هل أنت متأكد؟<div class="prow" style="margin-top:8px"><button class="chip" id="hYes">نعم، أعد الضبط</button><button class="chip" id="hNo">إلغاء</button></div></div>`;$('hYes').onclick=()=>{store.set('hifz',null);hifzView()};$('hNo').onclick=()=>$('hConfirm').innerHTML=''};
 }
+/* ---------- قصص القرآن للأطفال ---------- */
+const STO=[
+{id:'fil',t:'أصحاب الفيل',sub:'كيف حمى الله بيته الحرام',art:'fil',sc:[
+['جاء جيش كبير معه فيل ضخم، يريد أن يهدم الكعبة، بيت الله في مكة.',105,1,1],
+['لكن الله أفسد خطتهم، فلم يصلوا إلى ما أرادوا.',105,2,2],
+['وأرسل الله عليهم طيورًا كثيرة، تأتي جماعات وراء جماعات.',105,3,3],
+['كانت الطيور ترميهم بحجارة صغيرة من طين صلب.',105,4,4],
+['فصاروا مثل أوراق الزرع اليابسة التي أكلتها الدواب، وبقي بيت الله آمنًا.',105,5,5]],
+les:['الله يحفظ بيته الحرام.','لا توجد قوة تغلب قوة الله، مهما كانت كبيرة.','الله ينصر الحق ولو بأصغر مخلوقاته.'],
+qz:[['ماذا أرسل الله على أصحاب الفيل؟',['طيورًا ترميهم بالحجارة','مطرًا شديدًا','ريحًا قوية']],['ماذا أراد الجيش أن يهدم؟',['الكعبة','سورًا','جسرًا']]]},
+{id:'nuh',t:'نوح والسفينة',sub:'سفينة النجاة في الطوفان',art:'ark',sc:[
+['دعا نوح عليه السلام قومه زمنًا طويلًا إلى عبادة الله، فأمره الله أن يصنع سفينة كبيرة.',11,36,37],
+['كان قومه يمرّون به وهو يصنعها فيسخرون منه، وهو صابر واثق بوعد الله.',11,38,39],
+['فلما جاء أمر الله وفار الماء، أمره الله أن يحمل في السفينة من كل الحيوانات زوجين، ومعه أهله والمؤمنون.',11,40,40],
+['وركبوا قائلين: «بسم الله مجراها ومرساها»، وسارت السفينة في موج عالٍ كالجبال.',11,41,42],
+['نادى نوح ابنه ليركب معهم، فرفض وقال: سأصعد إلى جبل يحميني من الماء، فحال بينهما الموج وكان من الغارقين.',11,42,43],
+['ثم أمر الله الأرض أن تبلع ماءها والسماء أن تُمسك، واستقرت السفينة على جبل الجودي.',11,44,44]],
+les:['نطيع أمر الله حتى لو سخر منا الناس.','النجاة في الإيمان بالله لا في الجبال ولا في القوة.','نقول «بسم الله» عند الركوب وبداية كل عمل.'],
+qz:[['ماذا قال المؤمنون عند ركوب السفينة؟',['بسم الله مجراها ومرساها','سبحان الله','الحمد لله']],['على أي جبل استقرت السفينة؟',['الجودي','أحد','الطور']]]},
+{id:'yunus',t:'يونس والحوت',sub:'دعاء في ظلمات البحر',art:'whale',sc:[
+['كان يونس عليه السلام رسولًا من رسل الله، فخرج غاضبًا من قومه وركب سفينة مملوءة بالناس.',37,139,140],
+['اقترع الركاب ليُلقوا أحدهم في البحر، فوقعت القرعة على يونس، فالتقمه الحوت.',37,141,142],
+['وفي بطن الحوت، في الظلمات، دعا يونس ربه: «لا إله إلا أنت سبحانك إني كنت من الظالمين».',21,87,88],
+['ولولا أنه كان كثير التسبيح لبقي في بطن الحوت، فأخرجه الله إلى شاطئ واسع وهو ضعيف.',37,143,145],
+['وأنبت الله عليه شجرة من يقطين تظلّه، ثم أرسله إلى قومه فآمنوا به.',37,146,148]],
+les:['ندعو الله في كل وقت، وهو يسمعنا حتى في الظلمات.','التسبيح وذكر الله سبب للنجاة.','نصبر ولا نغضب ونترك ما أمرنا الله به.'],
+qz:[['ماذا قال يونس في بطن الحوت؟',['لا إله إلا أنت سبحانك إني كنت من الظالمين','حسبي الله','أستغفر الله']],['ما الشجرة التي أنبتها الله على يونس؟',['شجرة من يقطين','نخلة','شجرة زيتون']]]},
+{id:'naml',t:'سليمان والنملة',sub:'نملة صغيرة تحمي قومها',art:'ant',sc:[
+['جمع الله لسليمان عليه السلام جيشًا من الجن والإنس والطير، يسيرون بنظام.',27,17,17],
+['فلما وصلوا إلى وادي النمل، قالت نملة: يا أيها النمل ادخلوا بيوتكم، حتى لا يدوسكم سليمان وجنوده وهم لا يشعرون.',27,18,18],
+['فهم سليمان كلامها فتبسّم ضاحكًا، وشكر الله على نعمه، ودعا أن يكون من عباده الصالحين.',27,19,19]],
+les:['نهتم بغيرنا ونحذّرهم من الخطر، كما فعلت النملة.','نشكر الله على نعمه.','الرحمة بالمخلوقات الصغيرة من أخلاق الأنبياء.'],
+qz:[['ماذا قالت النملة لقومها؟',['ادخلوا مساكنكم','اهربوا إلى الجبل','اجمعوا الطعام']],['ماذا فعل سليمان حين سمع كلام النملة؟',['تبسّم وشكر الله','غضب','نام']]]},
+{id:'hudhud',t:'سليمان والهدهد',sub:'طائر يحمل خبرًا عظيمًا',art:'bird',sc:[
+['تفقّد سليمان الطير فلم يجد الهدهد، فقال: لماذا غاب؟ ولا بد أن يأتي بعذر واضح.',27,20,21],
+['جاء الهدهد بعد قليل وقال: جئتك من سبأ بخبر يقين لم تعرفه.',27,22,22],
+['وجدتُ امرأة تملكهم، وعندها من كل شيء، ولها عرش عظيم.',27,23,23],
+['ووجدتها وقومها يسجدون للشمس من دون الله، والهدهد يتعجب: كيف لا يسجدون لله الذي يعلم كل شيء؟',27,24,26],
+['قال سليمان: سننظر أصدقتَ أم كنت من الكاذبين، اذهب بكتابي هذا فألقه إليهم.',27,27,28]],
+les:['نتأكد من الأخبار قبل أن نحكم.','الهدهد غار على التوحيد، فالسجود لا يكون إلا لله.','من غاب عن عمله يذكر عذره بصدق.'],
+qz:[['من أين جاء الهدهد بالخبر؟',['من سبأ','من مصر','من مكة']],['لمن كان قوم سبأ يسجدون؟',['للشمس','للقمر','للنار']]]},
+{id:'ibrahim',t:'إبراهيم والأصنام',sub:'نار صارت بردًا وسلامًا',art:'fire',sc:[
+['كان قوم إبراهيم يعبدون أصنامًا لا تسمع ولا تنفع، فعزم إبراهيم أن يبيّن لهم خطأهم.',21,57,57],
+['حطّم إبراهيم الأصنام كلها إلا كبيرها، لعلهم يرجعون إليه فيسألونه.',21,58,58],
+['سألوا: من فعل هذا بآلهتنا؟ فقال إبراهيم: فعله كبيرهم هذا، فاسألوهم إن كانوا ينطقون.',21,59,63],
+['فرجعوا إلى أنفسهم وعرفوا أن الأصنام لا تتكلم، فقال لهم: كيف تعبدون ما لا ينفعكم ولا يضركم؟',21,64,67],
+['قالوا: أحرقوه! فقال الله: «يا نار كوني بردًا وسلامًا على إبراهيم»، فنجّاه الله.',21,68,70]],
+les:['لا نعبد إلا الله وحده.','نستعمل عقولنا ونفكر قبل أن نتبع غيرنا.','الله ينجّي عباده المؤمنين.'],
+qz:[['ماذا قال الله للنار؟',['كوني بردًا وسلامًا على إبراهيم','اشتعلي','انطفئي']],['أي صنم ترك إبراهيم دون أن يكسره؟',['الكبير','الصغير','الأوسط']]]},
+{id:'musa',t:'موسى الرضيع',sub:'صندوق في النهر وأمّ مطمئنة',art:'river',sc:[
+['ألهم الله أم موسى أن ترضعه، فإذا خافت عليه ألقته في النهر، ووعدها أن يردّه إليها ويجعله رسولًا.',28,7,7],
+['التقطه آل فرعون، فقالت امرأة فرعون: «قرة عين لي ولك لا تقتلوه».',28,8,9],
+['قالت أم موسى لأخته: تتبّعي أخاك، فراقبته من بعيد وهم لا يشعرون.',28,10,11],
+['رفض موسى أن يرضع من أي امرأة، فقالت أخته: هل أدلكم على أهل بيت يكفلونه لكم؟',28,12,12],
+['فردّه الله إلى أمه كي تقرّ عينها ولا تحزن، ولتعلم أن وعد الله حق.',28,13,13]],
+les:['وعد الله حق، وهو يحفظ من توكل عليه.','الأم تحب ولدها، والله أرحم بنا من أمهاتنا.','نتوكل على الله في الأوقات الصعبة.'],
+qz:[['أين ألقت أم موسى ابنها؟',['في النهر','في البئر','في الصحراء']],['من الذي دلّهم على أم موسى لترضعه؟',['أخته','أبوه','جاره']]]},
+{id:'kahf',t:'أصحاب الكهف',sub:'فتية آمنوا بربهم',art:'cave',sc:[
+['لجأ فتية مؤمنون إلى كهف، ودعوا: «ربنا آتنا من لدنك رحمة وهيئ لنا من أمرنا رشدًا».',18,9,10],
+['فأنامهم الله في الكهف سنين كثيرة، ثم أيقظهم.',18,11,12],
+['كانوا فتية آمنوا بربهم فزادهم الله هدى، وثبّتهم حين قالوا: ربنا رب السماوات والأرض.',18,13,16],
+['كانت الشمس تميل عن كهفهم، وتحسبهم مستيقظين وهم نيام، يقلّبهم الله، وكلبهم باسط ذراعيه عند الباب.',18,17,18],
+['ولما استيقظوا سأل بعضهم بعضًا: كم لبثتم؟ وأرسلوا أحدهم بنقودهم ليشتري طعامًا طيبًا بلطف.',18,19,19]],
+les:['نتمسك بديننا ونطلب من الله الهداية.','الصحبة الصالحة تعين على الخير.','الله يحفظ من آمن به.'],
+qz:[['ماذا دعا الفتية حين دخلوا الكهف؟',['ربنا آتنا من لدنك رحمة','ربنا اغفر لنا','ربنا ارزقنا']],['أين كان كلبهم؟',['باسطًا ذراعيه عند الباب','نائمًا داخل الكهف','خارج المدينة']]]},
+{id:'yusuf',t:'يوسف وإخوته',sub:'رؤيا عجيبة وصبر جميل',art:'well',sc:[
+['رأى يوسف في منامه أحد عشر كوكبًا والشمس والقمر يسجدون له.',12,4,4],
+['قال له أبوه يعقوب: لا تخبر إخوتك برؤياك، فإن الشيطان يحاول أن يوقع بينكم.',12,5,6],
+['حسده إخوته لأن أباهم يحبه، فاقترح أحدهم أن يُلقوه في البئر لتأخذه قافلة.',12,8,10],
+['طلبوا من أبيهم أن يرسله معهم، فقال: أخاف أن يأكله الذئب وأنتم غافلون.',12,11,14],
+['ألقوه في البئر، وأوحى الله إلى يوسف أنه سيخبرهم يومًا بما فعلوا.',12,15,15],
+['ورجعوا إلى أبيهم يبكون ومعهم قميصه بدم كذب، فقال يعقوب: «فصبر جميل والله المستعان».',12,16,18]],
+les:['الحسد يقود إلى أفعال سيئة، فنحب الخير لإخوتنا.','الصبر الجميل صبر بلا شكوى لغير الله.','الكذب يُكشف، والله مع الصابرين.'],
+qz:[['كم كوكبًا رأى يوسف في منامه؟',['أحد عشر','سبعة','عشرة']],['ماذا قال يعقوب حين جاؤوا بالقميص؟',['فصبر جميل','لا بأس','سأذهب إليه']]]},
+{id:'luqman',t:'لقمان يعظ ابنه',sub:'وصايا أب حكيم',art:'family',sc:[
+['قال لقمان لابنه وهو يعظه: يا بني لا تشرك بالله، إن الشرك لظلم عظيم.',31,13,13],
+['وأوصى الله الإنسان بوالديه، فأمه حملته وتعبت من أجله، فليشكر الله ثم والديه.',31,14,15],
+['يا بني، لو كان العمل صغيرًا مثل حبة خردل في صخرة أو في السماء أو في الأرض، يأتي بها الله.',31,16,16],
+['يا بني أقم الصلاة، وأمر بالمعروف، وانهَ عن المنكر، واصبر على ما أصابك.',31,17,17],
+['ولا تتكبر على الناس، ولا تمشِ مختالًا، وامشِ بهدوء، واخفض صوتك.',31,18,19]],
+les:['نعبد الله وحده ولا نشرك به شيئًا.','نبر والدينا ونشكرهما.','نحافظ على الصلاة، ونتواضع، ونخفض أصواتنا.'],
+qz:[['بماذا بدأ لقمان وصيته لابنه؟',['لا تشرك بالله','نم مبكرًا','اقرأ كثيرًا']],['ماذا قال لقمان عن الصوت؟',['اخفض صوتك','ارفع صوتك','لا تتكلم']]]},
+{id:'janna',t:'أصحاب الحديقة',sub:'حديقة ضاعت بسبب البخل',art:'garden',sc:[
+['كان لقوم حديقة جميلة، فحلفوا أن يقطفوا ثمارها في الصباح الباكر حتى لا يعطوا منها المساكين، ولم يقولوا: إن شاء الله.',68,17,18],
+['وفي الليل وهم نائمون، أصاب الحديقةَ عذابٌ من الله فاحترقت وصارت سوداء.',68,19,20],
+['في الصباح نادى بعضهم بعضًا، وذهبوا يتهامسون: لا يدخلنّها اليوم عليكم مسكين.',68,21,25],
+['فلما رأوها قالوا: لقد ضللنا الطريق! بل نحن محرومون.',68,26,27],
+['قال أوسطهم: ألم أقل لكم لولا تسبّحون؟ فقالوا: سبحان ربنا إنا كنا ظالمين، ورجوا من الله خيرًا منها.',68,28,32]],
+les:['نعطي الفقراء والمساكين، فالعطاء يبارك المال.','نقول «إن شاء الله» قبل ما نعزم عليه.','إذا أخطأنا نعترف ونتوب ونرجو الله.'],
+qz:[['لماذا ذهبوا إلى الحديقة مبكرين؟',['حتى لا يعطوا المساكين','ليسقوها','ليلعبوا']],['ماذا قالوا بعد أن عرفوا خطأهم؟',['سبحان ربنا إنا كنا ظالمين','لا يهم','سنزرع غيرها']]]}
+];
+
+const SA={
+ sky:(c1,c2)=>`<defs><linearGradient id="sk${c1.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="320" height="180" fill="url(#sk${c1.slice(1)})"/>`,
+ fil:()=>SA.sky('#8fd0f0','#fbe3b0')+`<path d="M0 140h320v40H0z" fill="#e2b874"/><g transform="translate(110 92)"><ellipse rx="46" ry="30" fill="#8a8f9c"/><circle cx="42" cy="-14" r="20" fill="#8a8f9c"/><path d="M58-6q14 20 4 42" stroke="#8a8f9c" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M-34 20v26M-12 22v26M14 22v26M34 20v26" stroke="#7a7f8c" stroke-width="12" stroke-linecap="round"/><circle cx="46" cy="-18" r="3" fill="#222"/><path d="M30-26q-6-12 6-16" stroke="#6e7380" stroke-width="5" fill="none"/></g>${[[220,40],[250,60],[200,70],[275,32],[240,90]].map(([x,y])=>`<path d="M${x-10} ${y}q10-8 10 0q0-8 10 0" stroke="#3b3b3b" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="${x}" cy="${y+10}" r="2.5" fill="#a0522d"/>`).join('')}`,
+ ark:()=>SA.sky('#7fa7c9','#c9dbe8')+`<path d="M220 120l40-60 40 60z" fill="#7d8c6a"/><path d="M60 98h170l-24 34H86z" fill="#8a5a2b"/><rect x="100" y="70" width="80" height="28" rx="4" fill="#b07a40"/><rect x="112" y="78" width="12" height="10" fill="#f5deb0"/><rect x="156" y="78" width="12" height="10" fill="#f5deb0"/><path d="M0 132q20-12 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0V180H0z" fill="#2f6f9f"/><path d="M0 150q20-10 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0V180H0z" fill="#245d87"/>`,
+ whale:()=>SA.sky('#9fd3ea','#dff1f8')+`<circle cx="270" cy="36" r="16" fill="#ffd56b"/><path d="M0 96h320v84H0z" fill="#2c7fb0"/><g transform="translate(150 120)"><ellipse rx="70" ry="30" fill="#40566e"/><path d="M62-4l34-20-6 24 6 24z" fill="#40566e"/><ellipse cx="-6" cy="12" rx="54" ry="14" fill="#9fb3c4"/><circle cx="-44" cy="-8" r="4" fill="#fff"/><circle cx="-44" cy="-8" r="2" fill="#111"/><path d="M-20-30q0-16 8-22M-20-30q-6-14-16-16" stroke="#cfe8f5" stroke-width="3" fill="none"/></g>`,
+ ant:()=>SA.sky('#c6ecc0','#fff3c4')+`<path d="M0 120q80-20 160 0t160 0v60H0z" fill="#b98b56"/><ellipse cx="250" cy="126" rx="30" ry="12" fill="#7a5530"/>${[[60,140],[100,150],[140,140],[180,152],[220,138]].map(([x,y],i)=>`<g transform="translate(${x} ${y}) scale(${i===2?1.6:1})"><circle r="4" fill="#2b1a10"/><circle cx="8" r="3" fill="#2b1a10"/><circle cx="-8" r="5" fill="#2b1a10"/><path d="M-4 2l-4 6M2 2l0 7M6 2l4 6M10-2l5-5" stroke="#2b1a10" stroke-width="1.5"/></g>`).join('')}<path d="M150 118q6-10 14-6" stroke="#2b1a10" stroke-width="1.5" fill="none"/>`,
+ bird:()=>SA.sky('#bfe4f4','#fef6dc')+`<path d="M0 150h320v30H0z" fill="#9cc98a"/><g transform="translate(160 100)"><ellipse rx="40" ry="26" fill="#d9925a"/><circle cx="34" cy="-22" r="16" fill="#e0a06a"/><path d="M48-24l30 6-30 4z" fill="#3b2a14"/><circle cx="38" cy="-26" r="3" fill="#111"/>${[-30,-18,-6,6,18].map((a,i)=>`<path d="M${24+i*4}-34 l${a/3} -28" stroke="#e8a25e" stroke-width="6" stroke-linecap="round"/><circle cx="${24+i*4+a/3}" cy="-62" r="3" fill="#222"/>`).join('')}<path d="M-30-6q20 26 50 6" stroke="#222" stroke-width="5" stroke-dasharray="7 5" fill="none"/><path d="M-40 0l-30-10 10 20z" fill="#3b2a14"/><path d="M-6 24v18M10 24v18" stroke="#6b4a2a" stroke-width="3"/></g>`,
+ fire:()=>SA.sky('#ffd9a8','#fff4e0')+`<path d="M0 150h320v30H0z" fill="#8ccf8a"/>${[90,130,170,210,250].map((x,i)=>`<path d="M${x} 150q-22-30 0-70q22 40 0 70z" fill="${i%2?'#ffb347':'#ff7a45'}" opacity=".85"/>`).join('')}${[70,120,160,200,240,280].map(x=>`<g transform="translate(${x} 156)"><circle r="6" fill="#ff8fb1"/><circle r="2.5" fill="#ffe08a"/></g>`).join('')}`,
+ river:()=>SA.sky('#bfe4f4','#f6efd9')+`<path d="M0 100q160-20 320 10v70H0z" fill="#e7d39b"/><path d="M0 120q160-24 320 6v34q-160 20-320-4z" fill="#3a9bd0"/><g transform="translate(160 132)"><ellipse rx="34" ry="12" fill="#b8864b"/><path d="M-34 0q34 16 68 0" stroke="#8a5f2e" stroke-width="3" fill="none"/><path d="M-26-6q26-12 52 0" stroke="#d9b07a" stroke-width="4" fill="none"/></g>${[30,50,270,290].map(x=>`<path d="M${x} 150v-40" stroke="#4f8a3a" stroke-width="3"/><ellipse cx="${x}" cy="108" rx="3" ry="8" fill="#7a5530"/>`).join('')}`,
+ cave:(t)=>SA.sky('#1d2a5a','#4a3c78')+`${Array.from({length:14},(_,i)=>`<circle cx="${(i*53)%310+8}" cy="${(i*29)%70+10}" r="${i%3?1:1.8}" fill="#fff"/>`).join('')}<circle cx="60" cy="40" r="18" fill="#f6e7b8"/><circle cx="68" cy="34" r="16" fill="#1f2c5c"/><path d="M0 180L80 80l70 40 60-60 110 120z" fill="#6d5a4a"/><path d="M150 180v-40a30 30 0 0 1 60 0v40z" fill="#22170f"/><ellipse cx="180" cy="176" rx="20" ry="4" fill="#3a2a1c"/>${t?'':'<g transform="translate(222 168)"><ellipse rx="14" ry="6" fill="#c9a06a"/><circle cx="-14" cy="-4" r="6" fill="#c9a06a"/><path d="M-20-8l-3-6 6 2z" fill="#a07a48"/></g>'}`,
+ well:()=>SA.sky('#16214a','#3a3f7a')+`<circle cx="270" cy="40" r="20" fill="#ffd56b"/><circle cx="50" cy="36" r="14" fill="#f6e7b8"/>${Array.from({length:11},(_,i)=>`<path transform="translate(${90+i*15} ${30+(i%3)*12}) scale(.5)" d="M0-10L3-3L10-3L4 2L6 9L0 5L-6 9L-4 2L-10-3L-3-3Z" fill="#fff6c4"/>`).join('')}<path d="M0 150h320v30H0z" fill="#8a7a5a"/><g transform="translate(160 140)"><ellipse rx="40" ry="10" fill="#2a1d12"/><path d="M-40 0v26h80V0" fill="#9c8a72"/><path d="M-40 8h80M-40 18h80" stroke="#7d6c56" stroke-width="2"/><path d="M-36-40v40M36-40v40M-42-40h84" stroke="#6b4a2a" stroke-width="5"/></g>`,
+ family:()=>SA.sky('#c9ecd9','#fff7dc')+`<path d="M0 150h320v30H0z" fill="#9cc98a"/><circle cx="230" cy="66" r="40" fill="#5f9e5a"/><circle cx="200" cy="86" r="26" fill="#6fae66"/><rect x="224" y="96" width="12" height="54" fill="#7a5530"/><g transform="translate(110 136)"><path d="M-44 0q22-12 44 0q22-12 44 0v-34q-22-12-44 0q-22-12-44 0z" fill="#fffaf0" stroke="#c9a24a" stroke-width="2"/><path d="M0-34V0" stroke="#c9a24a" stroke-width="2"/><path d="M-36-22h28M-36-14h28M8-22h28M8-14h28" stroke="#9b8a66" stroke-width="2"/></g>`,
+ garden:()=>SA.sky('#2a2340','#5a4a6a')+`<circle cx="260" cy="40" r="16" fill="#f6e7b8"/><path d="M0 140h320v40H0z" fill="#3a2f2a"/>${[50,110,170,230,290].map(x=>`<rect x="${x-4}" y="96" width="8" height="46" fill="#2a1d16"/><path d="M${x-24} 100q24-46 48 0z" fill="#1f1714"/>`).join('')}`
+};
+function stArt(k){return`<svg viewBox="0 0 320 180" aria-hidden="true">${(SA[k]||SA.cave)()}</svg>`}
+function storiesView(){
+  const sc=store.get('sto',{});
+  $('view').innerHTML=`<section class="sec"><h1>قصص القرآن للأطفال</h1><p class="lead">قصص من القرآن الكريم تُروى للطفل مشهدًا مشهدًا، ومع كل مشهد آياته بصوت الشيخ علي جابر. نروي ما ذكره القرآن فقط، ومعناه من التفسير الميسّر.</p>
+  <div class="stgrid">${STO.map((x,i)=>`<button class="stc" data-sto="${i}">${stArt(x.art)}<span>${x.t}${sc[x.id]!=null?` <b style="color:#f2b53a">${'★'.repeat(sc[x.id])}</b>`:''}<small>${x.sub}</small></span></button>`).join('')}</div></section>`;
+}
+function storyView(i){
+  const x=STO[i];store.set('stoLast',i);
+  $('view').innerHTML=`<section class="sec"><button class="chip" id="stBack">→ كل القصص</button><h1 style="margin-top:12px">${x.t}</h1><p class="lead">${x.sub}</p>
+  <div class="sthero">${stArt(x.art)}</div>
+  ${x.sc.map(([t,s,a,b],k)=>`<div class="scene"><span class="sn">المشهد ${ar(k+1)}</span><p class="st">${t}</p><div class="prow">${pb(idOf(s,a),idOf(s,b),'اسمع الآيات')}<button class="chip" data-sct="${k}">اقرأ الآيات ومعناها</button></div><div class="ref" style="margin-top:6px">سورة ${esc(sname(s))}: ${ar(a)}${b>a?'–'+ar(b):''}</div><div id="sct${k}"></div></div>`).join('')}
+  <div class="les"><h3>ماذا نتعلّم من القصة؟</h3><ul>${x.les.map(l=>`<li>${l}</li>`).join('')}</ul></div>
+  <div class="scene"><span class="sn">سؤالان</span>${x.qz.map(([q,o],k)=>`<p class="st" style="margin-top:14px">${q}</p><div class="opts" data-qk="${k}">${shuffle(o.map((t,j)=>[t,j])).map(([t,j])=>`<button class="opt ui" data-sq="${k}" data-sc="${j===0?1:0}">${t}</button>`).join('')}</div>`).join('')}<p class="ref" id="sqRes" style="margin-top:10px"></p></div>
+  <div class="prow" style="justify-content:space-between;margin-top:10px">${i>0?`<button class="chip" data-sto="${i-1}">→ ${STO[i-1].t}</button>`:'<span></span>'}${i<STO.length-1?`<button class="chip" data-sto="${i+1}">${STO[i+1].t} ←</button>`:''}</div></section>`;
+  window.scrollTo(0,0);touch();
+}
+let SQ={};
 /* ---------- حفظ الأطفال ---------- */
 const KS=[1,...Array.from({length:37},(_,i)=>114-i)];
 function kidsView(){
@@ -499,8 +632,8 @@ $('fbForm').addEventListener('submit',async e=>{e.preventDefault();const msg=$('
   catch(err){$('fbStat').textContent='تعذّر الإرسال، تحقّق من الاتصال وحاول مرة أخرى.';$('fbSend').disabled=false}});
 
 /* ---------- التوجيه والأحداث ---------- */
-const VIEWS={home,complete:()=>{if(!QZ)QZ={set:{mode:store.get('qmode','complete'),scope:store.get('qscope','amma')}};quizView()},know:knowView,daily:dailyView,prophets:()=>prophetsView(),ret:retView,ramadan:ramView,hifz:hifzView,kids:kidsView};
-function route(){if(!AU.paused)stopP();const k=(location.hash||'#home').slice(1);$('back').hidden=!VIEWS[k]||k==='home';(VIEWS[k]||home)();window.scrollTo(0,0)}
+const VIEWS={home,complete:()=>{if(!QZ)QZ={set:{mode:store.get('qmode','complete'),scope:store.get('qscope','amma')}};quizView()},know:knowView,daily:dailyView,prophets:()=>prophetsView(),ret:retView,ramadan:ramView,hifz:hifzView,kids:kidsView,stories:storiesView};
+function route(){if(!AU.paused)stopP();const k=(location.hash||'#home').slice(1);if(/^story-\d+$/.test(k)&&STO[+k.slice(6)]){$('back').hidden=false;SQ={};storyView(+k.slice(6));return}$('back').hidden=!VIEWS[k]||k==='home';(VIEWS[k]||home)();window.scrollTo(0,0)}
 window.addEventListener('hashchange',()=>{if(Q)route()});
 
 document.addEventListener('click',async e=>{
@@ -530,6 +663,12 @@ document.addEventListener('click',async e=>{
   if(t.id==='knext'){if(KZ.over){knowView();return}KZ.i++;if(KZ.i<10){showK();return}
     KZ.over=true;const b=store.get('kbest',0);if(KZ.score>b)store.set('kbest',KZ.score);$('prog').style.width='100%';
     $('card').innerHTML=`<div class="res"><p style="margin:0">نتيجتك</p><p class="big" style="color:var(--goldL)">${ar(KZ.score)} / ١٠</p><p style="margin:0">أفضل نتيجة: ${ar(Math.max(b,KZ.score))}</p></div><p class="duaL" style="color:var(--ink);background:var(--card);text-align:start">لا تنسَ صاحب هذا التطبيق وأهله من دعوة بظهر الغيب: بالهداية والتوفيق والمغفرة والرزق.</p>`;$('area').innerHTML='';$('fb').innerHTML='';$('knext').textContent='اختبار جديد';return}
+  /* القصص */
+  if(t.dataset.sto!=null){location.hash='#story-'+t.dataset.sto;return}
+  if(t.id==='stBack'){location.hash='#stories';return}
+  if(t.dataset.sct!=null){const k=+t.dataset.sct,el=$('sct'+k),x=STO[store.get('stoLast',0)],[,s,a,b]=x.sc[k];if(el.innerHTML){el.innerHTML='';return}el.innerHTML=passageHTML(idOf(s,a),idOf(s,b),{noHead:true})+'<div class="tf" id="tfs'+k+'">…</div>';const tt=await loadT($('tfs'+k));$('tfs'+k).innerHTML='<b>المعنى — التفسير الميسّر</b>'+Array.from({length:b-a+1},(_,j)=>`<p style="margin:6px 0"><span class="num">﴿${ar(a+j)}﴾</span> ${esc(tt[s-1][a+j-1])}</p>`).join('');return}
+  if(t.dataset.sq!=null){const k=t.dataset.sq,box=t.parentNode;if(box.dataset.done)return;box.dataset.done=1;box.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.dataset.sc==='1')b.classList.add('ok')});const ok=t.dataset.sc==='1';if(!ok)t.classList.add('no');SQ[k]=ok;
+    if(Object.keys(SQ).length===2){const n=Object.values(SQ).filter(Boolean).length,x=STO[store.get('stoLast',0)],sc=store.get('sto',{});sc[x.id]=Math.max(sc[x.id]||0,n);store.set('sto',sc);$('sqRes').innerHTML=(n===2?'ممتاز! أجبت السؤالين ★★':n===1?'أحسنت، إجابة صحيحة من اثنتين ★':'لا بأس، اقرأ القصة مرة أخرى وحاول')+`<p class="duaL" style="margin-top:10px">لا تنسَ صاحب هذا التطبيق وأهله من دعوة بظهر الغيب: بالهداية والتوفيق والمغفرة والرزق.</p>`;touch()}return}
   /* الأطفال */
   if(t.dataset.ks){kSave(K=>{K.s=+t.dataset.ks;K.a=1});stopP();return}
   if(t.dataset.kr){kSet(O=>O.rep=+t.dataset.kr);return}
