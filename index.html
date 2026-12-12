@@ -11,7 +11,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Tajawal:wght@400;500;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Tajawal:wght@400;500;800&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+Bengali:wght@400;500;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: هادئ ووقور ومشجّع، بلا وعود ولا اشتراكات
    IDEA: مكتبة بطاقات مذهّبة مثل غلاف المصحف، كل بطاقة باب لقسم
@@ -27,6 +27,10 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,14px)}
 .q{font-family:"Amiri Quran",Amiri,serif;line-height:2.25}.num{font-family:"Amiri Quran",serif;color:var(--gold);white-space:nowrap}
 [hidden]{display:none!important}
+.q,.ka,.passage,.tiles.q{direction:rtl}.opt.q{text-align:right}
+:lang(ur) body{font-family:"Noto Nastaliq Urdu",Tajawal,serif;line-height:2.1}
+:lang(bn) body{font-family:"Noto Sans Bengali",Tajawal,sans-serif}
+.lang{min-height:40px;border-radius:20px;border:1px solid rgba(227,199,125,.5);background:var(--navy);color:#f4ecd8;padding:0 8px;font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -36,14 +40,15 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .top{background:var(--navy);color:#f4ecd8;border-bottom:2px solid var(--goldL)}
 .top .wrap{display:flex;align-items:center;gap:10px;min-height:64px;padding-block:8px}
 .brand{flex:1;display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:inherit;text-decoration:none}
-.brand svg{flex:none}.brand{white-space:nowrap}@media(max-width:440px){.brand{font-size:17px}.pill i{display:none}.back{padding:0 10px}}
+.brand svg{flex:none}.bt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}@media(max-width:520px){.bt{display:none}}.brand{white-space:nowrap}@media(max-width:440px){.brand{font-size:17px}.pill i{display:none}.back{padding:0 10px}}
 .pill{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(227,199,125,.35);border-radius:20px;padding:4px 12px;font-size:14px;white-space:nowrap}
 .pill b{color:var(--goldL);font-size:17px}
 .back{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid rgba(227,199,125,.5);background:none;cursor:pointer;color:#f4ecd8;white-space:nowrap}
 </style>
 <header class="top"><div class="wrap">
   <button class="back" id="back" hidden>→ الرئيسية</button>
-  <a class="brand" href="#home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 4a11 11 0 1 0 9 17A9 9 0 1 1 15 4z" fill="#e3c77d"/></svg>رحلتي مع القرآن</a>
+  <a class="brand" href="#home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 4a11 11 0 1 0 9 17A9 9 0 1 1 15 4z" fill="#e3c77d"/></svg><span class="bt">رحلتي مع القرآن</span></a>
+  <select class="lang" id="langSel" aria-label="Language" data-noi18n><option value="ar">العربية</option><option value="en">English</option><option value="ur">اردو</option><option value="bn">বাংলা</option></select>
   <span class="pill" title="أيام متتالية فيها نشاط"><b id="streak">٠</b><i style="font-style:normal">يوم متتالٍ</i></span>
 </div></header>
 
@@ -80,7 +85,7 @@ select.chip,input.chip{font-size:16px;padding:0 12px}
 .ref{font-size:14px;color:var(--mute);margin:0}
 .link{min-height:40px;border:0;background:none;color:var(--gold);text-decoration:underline;cursor:pointer;font-size:15px;padding:0 6px}
 .opts{display:grid;gap:10px}
-.opt{display:block;width:100%;text-align:right;min-height:56px;padding:10px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:clamp(19px,4.4vw,23px)}
+.opt{display:block;width:100%;text-align:start;min-height:56px;padding:10px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:clamp(19px,4.4vw,23px)}
 .opt.ui{font-size:18px}
 .opt:hover:not(:disabled){border-color:var(--gold)}
 .opt.ok{background:var(--okBg);border-color:var(--ok)}.opt.no{background:var(--badBg);border-color:var(--bad)}
@@ -95,7 +100,7 @@ select.chip,input.chip{font-size:16px;padding:0 12px}
 .go:disabled{opacity:.5;cursor:default}
 .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:8px 0 6px}.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
 .meta{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
-.tf{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0;font-size:16px;text-align:right}
+.tf{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0;font-size:16px;text-align:start}
 .tf b{color:var(--gold);font-size:14px;display:block}
 .passage{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;font-size:clamp(21px,4.6vw,26px);text-align:start}
 .sh{display:block;text-align:center;margin:10px 0 4px;padding:6px;border:1px solid var(--gold);border-radius:10px;font-family:Tajawal,sans-serif;font-size:16px;font-weight:800;color:var(--gold)}
@@ -105,15 +110,15 @@ select.chip,input.chip{font-size:16px;padding:0 12px}
 .cardx{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
 .cardx h3{margin:0 0 4px;font-size:18px}
 .res{text-align:center}.big{font-size:clamp(44px,12vw,64px);font-weight:800;color:var(--gold);line-height:1.1;margin:6px 0}
-table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}th{color:var(--mute);font-weight:500}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}th{color:var(--mute);font-weight:500}
 td.n{white-space:nowrap}tr.done td{opacity:.55}tr.today td{background:rgba(201,162,74,.14)}
 .ck{width:24px;height:24px;accent-color:var(--navy)}
 .heat{display:grid;grid-template-columns:repeat(auto-fill,minmax(12px,1fr));gap:3px;margin:10px 0}
 .heat i{aspect-ratio:1;border-radius:3px;background:var(--line)}.heat i.d{background:var(--gold)}.heat i.t{outline:2px solid var(--navy2)}
 .steps{list-style:none;padding:0;margin:16px 0;position:relative}
-.steps::before{content:"";position:absolute;top:0;bottom:0;right:21px;border-right:3px dotted var(--gold)}
-.steps li{position:relative;padding:0 56px 18px 0}
-.steps .dot{position:absolute;right:6px;top:4px;width:33px;height:33px;border-radius:50%;background:var(--navy);color:var(--goldL);display:grid;place-items:center;font-weight:800;font-size:15px;border:2px solid var(--goldL)}
+.steps::before{content:"";position:absolute;top:0;bottom:0;inset-inline-start:21px;border-inline-start:3px dotted var(--gold)}
+.steps li{position:relative;padding:0 0 18px;padding-inline-start:56px}
+.steps .dot{position:absolute;inset-inline-start:6px;top:4px;width:33px;height:33px;border-radius:50%;background:var(--navy);color:var(--goldL);display:grid;place-items:center;font-weight:800;font-size:15px;border:2px solid var(--goldL)}
 .steps li.r .dot{background:var(--gold);color:var(--navy)}
 .prow{display:flex;flex-wrap:wrap;gap:8px}
 .lis{display:inline-flex;align-items:center;text-decoration:none;background:var(--navy);color:#f4ecd8;border-color:var(--navy);border-bottom:2px solid var(--goldL)}
@@ -156,7 +161,7 @@ body.playing{padding-bottom:84px}
 .stc span{padding:10px 14px 12px;font-weight:800;font-size:18px}.stc small{display:block;font-weight:400;font-size:14px;color:#8a6a3a}
 .sthero{border-radius:22px;overflow:hidden;border:2px solid #f0d9ae;margin:10px 0}.sthero svg{display:block;width:100%;height:auto;aspect-ratio:16/9}
 .scene{position:relative;background:#fffaf0;color:#2d2216;border:2px solid #f0d9ae;border-radius:20px;padding:16px 18px 14px;margin:14px 0}
-.scene .sn{position:absolute;top:-14px;right:16px;background:#c98a2e;color:#fff;border-radius:14px;padding:0 12px;font-weight:800;font-size:15px;line-height:28px}
+.scene .sn{position:absolute;top:-14px;inset-inline-start:16px;background:#c98a2e;color:#fff;border-radius:14px;padding:0 12px;font-weight:800;font-size:15px;line-height:28px}
 .scene p.st{font-size:clamp(19px,4.4vw,22px);line-height:1.8;margin:8px 0 10px;font-weight:500}
 .les{background:#eaf6f1;color:#1d4a3f;border-radius:18px;padding:14px 18px;margin:14px 0}.les h3{margin:0 0 6px}.les li{margin:4px 0;font-size:18px}
 .toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--navy);color:#f4ecd8;padding:10px 18px;border-radius:20px;font-size:15px;z-index:9}
@@ -184,10 +189,38 @@ const store={get(k,d){try{const v=localStorage.getItem('rq_'+k);return v==null?d
 const dkey=d=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const parseD=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
 const dayDiff=(a,b)=>Math.round((parseD(b)-parseD(a))/864e5);
-const fmtD=d=>d.toLocaleDateString('ar-SA-u-ca-gregory',{weekday:'short',day:'numeric',month:'short'});
+const fmtD=d=>d.toLocaleDateString({ar:'ar-SA-u-ca-gregory',en:'en-GB',ur:'ur-PK',bn:'bn-BD'}[LANG]||'ar-SA-u-ca-gregory',{weekday:'short',day:'numeric',month:'short'});
 function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2200)}
 function touch(){const days=store.get('days',[]),k=dkey();if(!days.includes(k)){days.push(k);store.set('days',days.slice(-400))}streak()}
 function streak(){const days=new Set(store.get('days',[]));let n=0;const d=new Date();if(!days.has(dkey(d)))d.setDate(d.getDate()-1);while(days.has(dkey(d))){n++;d.setDate(d.getDate()-1)}$('streak').textContent=ar(n)}
+
+/* ---------- اللغات ---------- */
+const LANG=(()=>{try{const u=new URLSearchParams(location.search).get('lang');if(u)return u}catch(e){}return store.get('lang','ar')})();
+document.documentElement.lang=LANG;document.documentElement.dir=(LANG==='en'||LANG==='bn')?'ltr':'rtl';
+let I18=null,TRN=null,NAMERE=null;const COLLECT=new Set(),COLLECTING=location.search.includes('collect');
+const DIG={ar:'٠١٢٣٤٥٦٧٨٩',en:'0123456789',ur:'۰۱۲۳۴۵۶۷۸۹',bn:'০১২৩৪৫৬৭৮৯'};
+const toDig=t=>{const D=DIG[LANG]||DIG.ar;return String(t).replace(/[٠-٩0-9]/g,c=>{const v='٠١٢٣٤٥٦٧٨٩'.indexOf(c);return D[v>=0?v:+c]})};
+const HASAR=/[ء-ي]/;
+function tname(nm){if(!I18||LANG==='ur'||LANG==='ar')return nm;const i=Q?Q.findIndex(x=>x[0]===nm):-1;return i>=0&&I18.n?I18.n[i]:nm}
+function normKey(t){const nums=[],names=[];let k=t.replace(/[٠-٩0-9]+(?:[٫.][٠-٩0-9]+)?/g,m=>{nums.push(m);return'{n}'});
+  if(NAMERE){k=k.replace(NAMERE.sura,(m,p,nm)=>{names.push(nm);return p+'{s}'});
+    let m;if((m=k.match(NAMERE.whole))){names.push(m[1]);k='{s}'}else if((m=k.match(NAMERE.opt))){names.push(m[1]);k='{n}. {s}'}else if((m=k.match(NAMERE.ref))){names.push(m[1]);k='{s} {n}'+m[2]}}
+  return{k,nums,names}}
+function I(t){if((LANG==='ar'&&!COLLECTING)||!t)return t;const lead=t.match(/^\s*/)[0],trail=t.match(/\s*$/)[0],core=t.trim();if(!core)return t;
+  const {k,nums,names}=normKey(core);if(COLLECTING)COLLECT.add(k);let tr=I18&&I18.d[k];
+  if(tr==null){if(HASAR.test(k.replace(/\{[ns]\}/g,'')))return t;tr=k}
+  let ni=0,si=0;tr=tr.replace(/\{n\}/g,()=>toDig(nums[ni++]??'')).replace(/\{s\}/g,()=>tname(names[si++]??''));return lead+tr+trail}
+const SKIP='.q,.ka,.num,script,style,[data-noi18n],textarea';
+const DONE=new WeakMap();
+function trNode(n){if(n.nodeType===3){const p=n.parentElement;if(!p||p.closest(SKIP))return;const v=n.nodeValue;if(DONE.get(n)===v||!/\S/.test(v))return;const o=I(v);DONE.set(n,o);if(o!==v)n.nodeValue=o;return}
+  if(n.nodeType!==1||n.closest(SKIP))return;for(const a of ['placeholder','aria-label','title']){const v=n.getAttribute&&n.getAttribute(a);if(v&&HASAR.test(v)){const o=I(v);if(o!==v)n.setAttribute(a,o)}}
+  const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,{acceptNode:x=>x.nodeType===1?(x.matches(SKIP)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_SKIP):NodeFilter.FILTER_ACCEPT});
+  let x;while((x=w.nextNode()))trNode(x);
+  n.querySelectorAll&&n.querySelectorAll('[placeholder],[aria-label],[title]').forEach(e=>{if(e.closest(SKIP))return;for(const a of ['placeholder','aria-label','title']){const v=e.getAttribute(a);if(v&&HASAR.test(v)){const o=I(v);if(o!==v)e.setAttribute(a,o)}}})}
+function i18nStart(){if(LANG==='ar'&&!COLLECTING)return;
+  if(LANG==='ar')I18={d:{}};trNode(document.body);document.title=I(document.title);
+  new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')trNode(m.target);else m.addedNodes.forEach(trNode)}}).observe(document.body,{childList:true,subtree:true,characterData:true})}
+window.__i18n={COLLECT,normKey};
 
 /* ---------- البيانات ---------- */
 let Q,M,T=null;const C=[0];
@@ -196,7 +229,7 @@ async function getJSON(url,msgEl){
   for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;if(msgEl)msgEl.textContent=msgEl.dataset.t+' '+ar((got/1048576).toFixed(1))+' م.ب'}
   const buf=new Uint8Array(got);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}return JSON.parse(new TextDecoder().decode(buf));
 }
-async function loadT(el){if(T)return T;if(el){el.dataset.t='جارٍ تحميل التفسير الميسّر…';el.textContent=el.dataset.t}T=await getJSON('tafsir.json',el);return T}
+async function loadT(el){if(LANG!=='ar'){if(!TRN){if(el){el.dataset.t='…';el.textContent='…'}TRN=await getJSON('tr_'+LANG+'.json',el)}return TRN.t}if(T)return T;if(el){el.dataset.t='جارٍ تحميل التفسير الميسّر…';el.textContent=el.dataset.t}T=await getJSON('tafsir.json',el);return T}
 const sname=s=>Q[s-1][0];
 const txt=(s,a)=>Q[s-1][2][a-1];
 const idOf=(s,a)=>C[s-1]+a;
@@ -220,7 +253,7 @@ const T1=(t,y,c,s)=>`<text x="160" y="${y}" text-anchor="middle" font-family="Ta
 function rehal(x,y,s,green){return`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-70 40 L0 -5 L70 40 L58 46 L0 10 L-58 46Z" fill="url(#wd)"/><path d="M-60 46h120v8h-120z" fill="#6b3f1c"/><path d="M-66 -2 Q-34 -14 0 -6 Q34 -14 66 -2 L60 30 Q30 20 0 28 Q-30 20 -60 30Z" fill="${green?'#1f5a45':'#f4ead2'}" stroke="#c9a24a" stroke-width="2"/><path d="M0 -6V28" stroke="#c9a24a" stroke-width="2"/>${green?'<circle cx="-30" cy="10" r="9" fill="none" stroke="#e3c77d" stroke-width="2"/><circle cx="30" cy="10" r="9" fill="none" stroke="#e3c77d" stroke-width="2"/>':'<path d="M-52 4h40M-52 12h40M-52 20h34M12 4h40M12 12h40M18 20h34" stroke="#9b8a66" stroke-width="2"/>'}</g>`}
 function lantern(x,y,s){return`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0-34v8" stroke="#c9a24a" stroke-width="2"/><path d="M-10-26h20l-4 6h-12z" fill="#c9a24a"/><path d="M-12-20h24l-3 30h-18z" fill="#ffd77a" stroke="#a87d1e" stroke-width="2"/><circle cy="-4" r="16" fill="url(#gl)"/><path d="M-10 10h20v5h-20z" fill="#a87d1e"/></g>`}
 const ART={
- complete:()=>{const w=Q[111][2][0].split(' ');return`<svg viewBox="0 0 320 220" aria-hidden="true">${DEF}<rect width="320" height="220" fill="#f6ecd2"/>${border()}${T1('أكمل الآية',52,'#1f4a3a',24)}<text x="250" y="106" text-anchor="start" font-family="Amiri Quran,serif" font-size="25" fill="#1f4a3a">${esc(w.slice(0,3).join(' '))}</text><path d="M70 106h66" stroke="#c9a24a" stroke-dasharray="4 4" stroke-width="2"/><rect x="170" y="130" width="66" height="40" rx="20" fill="#fff" stroke="#e3c77d"/><rect x="86" y="130" width="66" height="40" rx="20" fill="#e3f3ea" stroke="#7fc6a0"/><text x="203" y="157" text-anchor="middle" font-family="Amiri Quran,serif" font-size="18" fill="#1f4a3a">${esc(Q[111][2][1].split(' ')[1])}</text><text x="119" y="157" text-anchor="middle" font-family="Amiri Quran,serif" font-size="18" fill="#1f4a3a">${esc(w[3])}</text>${T1('كم آية تحفظ؟',198,'#8a6a1d',14)}</svg>`},
+ complete:()=>{const w=Q[111][2][0].split(' ');return`<svg viewBox="0 0 320 220" aria-hidden="true">${DEF}<rect width="320" height="220" fill="#f6ecd2"/>${border()}${T1('أكمل الآية',52,'#1f4a3a',24)}<text x="250" y="106" text-anchor="start" class="q" font-family="Amiri Quran,serif" font-size="25" fill="#1f4a3a">${esc(w.slice(0,3).join(' '))}</text><path d="M70 106h66" stroke="#c9a24a" stroke-dasharray="4 4" stroke-width="2"/><rect x="170" y="130" width="66" height="40" rx="20" fill="#fff" stroke="#e3c77d"/><rect x="86" y="130" width="66" height="40" rx="20" fill="#e3f3ea" stroke="#7fc6a0"/><text class="q" x="203" y="157" text-anchor="middle" font-family="Amiri Quran,serif" font-size="18" fill="#1f4a3a">${esc(Q[111][2][1].split(' ')[1])}</text><text class="q" x="119" y="157" text-anchor="middle" font-family="Amiri Quran,serif" font-size="18" fill="#1f4a3a">${esc(w[3])}</text>${T1('كم آية تحفظ؟',198,'#8a6a1d',14)}</svg>`},
  know:()=>`<svg viewBox="0 0 320 220" aria-hidden="true">${DEF}<rect width="320" height="220" fill="url(#nv)"/>${border()}${T1('اختبر معرفتك بالقرآن',50,'#f4ecd8',22)}<rect x="56" y="70" width="208" height="46" rx="12" fill="none" stroke="#e3c77d" stroke-opacity=".7"/>${T1('كم عدد سور القرآن؟',100,'#f4ecd8',16)}<rect x="168" y="132" width="90" height="40" rx="10" fill="#1d4a4a" stroke="#7fc6a0"/><rect x="62" y="132" width="90" height="40" rx="10" fill="#273766" stroke="#4c5a8a"/><text x="213" y="158" text-anchor="middle" font-family="Tajawal,sans-serif" font-weight="800" font-size="18" fill="#fff">١١٤</text><text x="107" y="158" text-anchor="middle" font-family="Tajawal,sans-serif" font-weight="800" font-size="18" fill="#fff">١١٠</text>${T1('اختبار قصير من ١٠ أسئلة',198,'#e3c77d',13)}</svg>`,
  daily:()=>`<svg viewBox="0 0 320 220" aria-hidden="true">${DEF}<rect width="320" height="220" fill="url(#nv)"/><rect y="150" width="320" height="70" fill="#2c2118"/><ellipse cx="160" cy="140" rx="150" ry="70" fill="url(#gl)" opacity=".55"/>${rehal(160,140,1.15,true)}${border('#e3c77d')}${T1('آية واحدة يوميًا بمعناها',44,'#f4ecd8',20)}${T1('افهم ما تقرأ في صلاتك',70,'#e3c77d',14)}</svg>`,
  prophets:()=>`<svg viewBox="0 0 320 220" aria-hidden="true">${DEF}<rect width="320" height="220" fill="url(#nv)"/>${Array.from({length:26},(_,i)=>`<circle cx="${(i*67)%300+10}" cy="${(i*37)%110+12}" r="${i%3?0.9:1.5}" fill="#fff" opacity=".8"/>`).join('')}<circle cx="96" cy="62" r="34" fill="#f6e7b8"/><circle cx="112" cy="54" r="30" fill="#1b2756"/><path d="M0 160 Q120 112 320 140 V220 H0Z" fill="#1a2550"/><path d="M150 176 Q120 156 170 146 Q210 138 196 124" stroke="#cdb98a" stroke-width="5" fill="none" stroke-linecap="round"/>${lantern(222,138,.75)}${lantern(126,160,.75)}${border('#e3c77d')}${T1('قصص الأنبياء في القرآن',200,'#f4ecd8',19)}</svg>`,
@@ -235,7 +268,7 @@ const ART={
 const SECS=[['complete','أكمل الآية','اختبر حفظك: أكمل الآية، الآية التالية، رتّب الكلمات'],['know','اختبر معرفتك بالقرآن','أسئلة موثّقة عن سور القرآن وآياته'],['daily','آية واحدة يوميًا بمعناها','مع التفسير الميسّر'],['prophets','قصص الأنبياء في القرآن','٢٥ نبيًّا بآياتهم وتفسيرها'],['ret','هل تشعر بالبعد عن الله؟','١٦ آية في الرحمة والتوبة، خطوة خطوة'],['ramadan','استعد لرمضان مع القرآن','خطة ختمة بالصفحات وتتبّع يومي'],['hifz','برنامج حفظ القرآن لمدة سنة','ورد يومي ومراجعة قريبة وبعيدة'],['kids','حفظ القرآن للأطفال','آية آية مع التكرار والترديد خلف الشيخ'],['stories','قصص القرآن للأطفال','١١ قصة بالآيات والتلاوة والدروس']];
 function home(){
   const P=store.get('hifz',null);let today='';
-  if(P&&P.dates){const i=P.dates.indexOf(dkey());if(i>=0)today=`ورد الحفظ اليوم يبدأ من ${esc(refShort(pageRange(P.days[i][0])[0]))} — اليوم ${ar(i+1)} من ${ar(P.days.length)}`}
+  if(P&&P.dates){const i=P.dates.indexOf(dkey());if(i>=0){const [ss,aa]=fromId(pageRange(P.days[i][0])[0]);today=`<span>ورد الحفظ اليوم يبدأ من سورة ${esc(sname(ss))}، الآية ${ar(aa)}</span> — <span>اليوم ${ar(i+1)} من ${ar(P.days.length)}</span>`}}
   $('view').innerHTML=`<section class="hero"><h1>ابدأ رحلتك مع القرآن</h1><p>${today||'خطوة صغيرة كل يوم: اختبر حفظك، افهم آية، وتابع وردك. مجاني بالكامل، بلا تسجيل ولا اشتراك.'}</p></section>
   <div class="grid">${SECS.map(([k,t,s])=>`<a class="tile" href="#${k}">${ART[k]()}<span>${t}<small>${s}</small></span></a>`).join('')}</div>
   <section class="dua"><h2>دعوة بظهر الغيب</h2><p>إن انتفعت بهذا التطبيق، فلا تنسَ صاحبه وأهله من دعائك:</p><p class="dq">اللهم اهدِه وأهلَه، ووفّقهم لما تحب وترضى، واغفر لهم، وارزقهم من حيث لا يحتسبون.</p><small>ودعوة المسلم لأخيه بظهر الغيب مستجابة، وعند رأسه ملَك يقول: آمين، ولك بمثل (رواه مسلم).</small></section>`;
@@ -364,7 +397,7 @@ let DI=null;
 function dailyView(){
   if(DI==null)DI=Math.floor(parseD(dkey()).getTime()/864e5)%M.d.length;
   const [s,a]=M.d[DI],id=idOf(s,a);
-  $('view').innerHTML=`<section class="sec"><h1>آية واحدة يوميًا بمعناها</h1><p class="lead">آية اليوم ${fmtD(new Date())}، ومعناها من التفسير الميسّر. اقرأها وتأمّلها، واجعلها في صلاتك.</p>
+  $('view').innerHTML=`<section class="sec"><h1>آية واحدة يوميًا بمعناها</h1><p class="lead"><span>آية اليوم</span> <span data-noi18n>${fmtD(new Date())}</span><span>، ومعناها من التفسير الميسّر. اقرأها وتأمّلها، واجعلها في صلاتك.</span></p>
   <div class="frame"><div class="inner"><p class="ayah q">${esc(txt(s,a))} <span class="num">﴿${ar(a)}﴾</span></p><p class="ref">${esc(refTxt(s,a))}</p></div></div>
   <div class="tf"><b>المعنى — التفسير الميسّر</b><span id="tfTxt">…</span></div>
   <div class="prow"><button class="chip" id="dPrev">→ الآية السابقة</button><button class="chip" id="dNext">آية أخرى ←</button><button class="chip" id="dCtx">اقرأها في سياقها</button><button class="chip" id="dCopy">نسخ الآية ومعناها</button>${pb(id,id)}</div>
@@ -372,7 +405,7 @@ function dailyView(){
   loadT($('tfTxt')).then(t=>{const el=$('tfTxt');if(el)el.textContent=t[s-1][a-1]});touch();
   $('dPrev').onclick=()=>{DI=(DI-1+M.d.length)%M.d.length;dailyView()};$('dNext').onclick=()=>{DI=(DI+1)%M.d.length;dailyView()};
   $('dCtx').onclick=()=>{$('ctx').innerHTML='<p class="lbl">الآيات حولها — اضغط أي آية لعرض تفسيرها</p>'+passageHTML(Math.max(C[s-1]+1,id-3),Math.min(C[s],id+3),{noHead:true})};
-  $('dCopy').onclick=async()=>{try{await navigator.clipboard.writeText(`﴿${txt(s,a)}﴾ [${refTxt(s,a)}]\nالمعنى (التفسير الميسّر): ${T?T[s-1][a-1]:''}`);toast('نُسخت الآية')}catch(e){toast('تعذّر النسخ')}};
+  $('dCopy').onclick=async()=>{try{await navigator.clipboard.writeText(`﴿${txt(s,a)}﴾ [${refTxt(s,a)}]\n${I('المعنى (التفسير الميسّر):')} ${((LANG==='ar'?T:TRN&&TRN.t)||[])[s-1]?.[a-1]||''}`);toast('نُسخت الآية')}catch(e){toast('تعذّر النسخ')}};
 }
 
 /* ---------- قصص الأنبياء ---------- */
@@ -382,7 +415,7 @@ function prophetsView(sel){
   const [n,s,a,b,d]=PR[i],ia=idOf(s,a),ib=idOf(s,b);
   $('view').innerHTML=`<section class="sec"><h1>قصص الأنبياء في القرآن</h1><p class="lead">ذكر القرآن خمسة وعشرين نبيًّا بأسمائهم، ثمانية عشر منهم في موضع واحد: <button class="link" id="anam">الأنعام ٨٣–٨٦</button>. اختر نبيًّا لتقرأ آياته ومعناها من التفسير الميسّر.</p>
   <div class="wrapRow">${PR.map((p,k)=>`<button class="chip" data-p="${k}" aria-pressed="${k===i}">${p[0]}</button>`).join('')}</div>
-  <div class="cardx" style="margin:10px 0"><h3>${n}${n.includes('ﷺ')?'':' عليه السلام'}</h3><span class="ref">${d} — سورة ${esc(sname(s))} ${ar(a)}${b>a?'–'+ar(b):''}</span></div>
+  <div class="cardx" style="margin:10px 0"><h3>${n}${n.includes('ﷺ')?'':' عليه السلام'}</h3><span class="ref"><span>${d}</span><br>سورة ${esc(sname(s))} ${ar(a)}${b>a?'–'+ar(b):''}</span></div>
   ${passageHTML(ia,ib,{noHead:true})}<p class="ref">اضغط أي آية لسماعها وعرض تفسيرها.</p><div class="prow"><button class="chip" id="allT">تفسير المقطع كاملًا</button>${pb(ia,ib,'استمع للمقطع')}</div><div id="avT"></div></section>`;
   $('anam').onclick=()=>{$('avT').innerHTML='<p class="lbl">سورة الأنعام ٨٣–٨٦</p>'+passageHTML(idOf(6,83),idOf(6,86),{noHead:true})};
   $('allT').onclick=async()=>{const el=$('avT'),t=await loadT(el);el.innerHTML=Array.from({length:ib-ia+1},(_,k)=>{const [ss,aa]=fromId(ia+k);return`<div class="tf"><b>الآية ${ar(aa)}</b>${esc(t[ss-1][aa-1])}</div>`}).join('')};
@@ -407,7 +440,7 @@ function ramView(){
   <p class="lbl">مدة الختمة</p><div class="row">${[30,29,20,15,10,60].map(d=>`<button class="chip" data-rd="${d}" aria-pressed="${R.days===d}">${ar(d)} يومًا</button>`).join('')}</div>
   <p class="lbl">تاريخ البدء</p><input type="date" class="chip" id="rStart" value="${R.start}">
   <div class="cardx" style="margin:14px 0"><h3>وردك اليومي: نحو ${ar(Math.round(604/R.days*10)/10)} صفحة</h3><span class="ref">أي ${ar(Math.ceil(604/R.days/5))} صفحات تقريبًا بعد كل صلاة من الصلوات الخمس. أنجزت ${ar(done.size)} من ${ar(R.days)} يومًا.</span><div class="bar"><i style="width:${done.size/R.days*100}%"></i></div></div>
-  <table><thead><tr><th></th><th>اليوم</th><th>الصفحات</th><th>من — إلى</th></tr></thead><tbody>${per.map(([p1,p2],i)=>{const d=parseD(R.start);d.setDate(d.getDate()+i);const a1=pageRange(p1)[0],b2=pageRange(p2)[1];return`<tr class="${done.has(i)?'done':''}${i===today?' today':''}"><td><input type="checkbox" class="ck" data-rk="${i}" ${done.has(i)?'checked':''} aria-label="أنجزت اليوم ${i+1}"></td><td class="n">${ar(i+1)}<br><small class="ref">${fmtD(d)}</small></td><td class="n">${ar(p1)}–${ar(p2)}<br><small class="ref">الجزء ${ar(juzOfId(a1))}</small></td><td>${esc(refShort(a1))}<br>${esc(refShort(b2))}</td></tr>`}).join('')}</tbody></table></section>`;
+  <table><thead><tr><th></th><th>اليوم</th><th>الصفحات</th><th>من — إلى</th></tr></thead><tbody>${per.map(([p1,p2],i)=>{const d=parseD(R.start);d.setDate(d.getDate()+i);const a1=pageRange(p1)[0],b2=pageRange(p2)[1];return`<tr class="${done.has(i)?'done':''}${i===today?' today':''}"><td><input type="checkbox" class="ck" data-rk="${i}" ${done.has(i)?'checked':''} aria-label="أنجزت اليوم ${i+1}"></td><td class="n">${ar(i+1)}<br><small class="ref" data-noi18n>${fmtD(d)}</small></td><td class="n">${ar(p1)}–${ar(p2)}<br><small class="ref">الجزء ${ar(juzOfId(a1))}</small></td><td>${esc(refShort(a1))}<br>${esc(refShort(b2))}</td></tr>`}).join('')}</tbody></table></section>`;
   $('rStart').onchange=e=>{if(e.target.value){R.start=e.target.value;store.set('ram',R);ramView()}};
 }
 
@@ -436,11 +469,11 @@ function hifzView(){
   const farPool=memo.filter(p=>!near.includes(p)),fn=Math.min(20,farPool.length),off=farPool.length?(di*20)%farPool.length:0,far=Array.from({length:fn},(_,k)=>farPool[(off+k)%farPool.length]);
   const rng=a=>a.length?`صفحات ${ar(Math.min(...a))}–${ar(Math.max(...a))}`:'لا شيء بعد';
   const [ta,tb]=spanOf(pages),[ma,mb]=spanOf(memo.concat(pages));
-  const when=isOff?(P.dates[di]<tk?'انتهى البرنامج — آخر ورد':'ليس يوم حفظ — الورد القادم يوم '+fmtD(parseD(P.dates[di]))):'ورد اليوم';
+  const when=isOff?(P.dates[di]<tk?'انتهى البرنامج — آخر ورد':'<span>ليس يوم حفظ — الورد القادم يوم</span> <span data-noi18n>'+fmtD(parseD(P.dates[di]))+'</span>'):'ورد اليوم';
   $('view').innerHTML=`<section class="sec"><h1>برنامج حفظ القرآن لمدة سنة</h1>
   <div class="cardx"><h3>${when}: الورد ${ar(di+1)} من ${ar(P.days.length)}</h3><span class="ref">أتممت ${ar(done.size)} وردًا، أي ${ar(P.days.filter((x,k)=>done.has(k)).flat().length)} صفحة من ٦٠٤.</span>
   <div class="heat" aria-label="خريطة الأوراد">${P.days.map((x,k)=>`<i class="${done.has(k)?'d':''}${k===di?' t':''}" title="الورد ${k+1}"></i>`).join('')}</div></div>
-  <table style="margin:12px 0"><tbody><tr><th>الحفظ الجديد</th><td>${rng(pages)} <small class="ref">(${esc(refShort(ta))} — ${esc(refShort(tb))})</small></td></tr><tr><th>المراجعة القريبة</th><td>${rng(near)} <small class="ref">(ورد الأيام الخمسة الماضية)</small></td></tr><tr><th>المراجعة البعيدة</th><td>${far.length?ar(far.length)+' صفحة: '+far.slice(0,6).map(ar).join('، ')+(far.length>6?'…':''):'تبدأ بعد أسبوع من الحفظ'}</td></tr></tbody></table>
+  <table style="margin:12px 0"><tbody><tr><th>الحفظ الجديد</th><td>${rng(pages)} <small class="ref">(<span>${esc(refShort(ta))}</span> — <span>${esc(refShort(tb))}</span>)</small></td></tr><tr><th>المراجعة القريبة</th><td>${rng(near)} <small class="ref">(ورد الأيام الخمسة الماضية)</small></td></tr><tr><th>المراجعة البعيدة</th><td>${far.length?ar(far.length)+' صفحة: '+far.slice(0,6).map(ar).join('، ')+(far.length>6?'…':''):'تبدأ بعد أسبوع من الحفظ'}</td></tr></tbody></table>
   <p class="lbl">استمع للورد وردّده خلف القارئ</p><div class="prow">${pb(ta,tb,'استمع للورد كاملًا')}</div>
   ${pages.map(p=>{const [a,b]=pageRange(p);return`<p class="lbl">صفحة ${ar(p)}</p>`+passageHTML(a,b)}).join('')}
   <p class="ref">اضغط أي آية لسماعها وعرض تفسيرها، والتلاوة تكمل ما بعدها.</p><div id="avT"></div>
@@ -659,7 +692,7 @@ document.addEventListener('click',async e=>{
     QZ.i++;QZ.i<COUNT?showQ():finishQ();return}
   /* المعرفة */
   if(t.dataset.k!=null&&KZ&&!KZ.done){KZ.done=true;touch();const o=KZ.opts[+t.dataset.k];document.querySelectorAll('[data-k]').forEach((b,i)=>{b.disabled=true;if(KZ.opts[i].c)b.classList.add('ok')});if(!o.c)t.classList.add('no');else KZ.score++;
-    $('fb').innerHTML=`<div class="fb ${o.c?'ok':'no'}">${o.c?'أحسنت':'الإجابة الصحيحة: '+KZ.list[KZ.i][1][0]}<p>${KZ.list[KZ.i][2]}</p></div>`;$('knext').hidden=false;$('knext').textContent=KZ.i<9?'السؤال التالي':'عرض النتيجة';return}
+    $('fb').innerHTML=`<div class="fb ${o.c?'ok':'no'}">${o.c?'أحسنت':'<span>الإجابة الصحيحة:</span> <b>'+KZ.list[KZ.i][1][0]+'</b>'}<p>${KZ.list[KZ.i][2]}</p></div>`;$('knext').hidden=false;$('knext').textContent=KZ.i<9?'السؤال التالي':'عرض النتيجة';return}
   if(t.id==='knext'){if(KZ.over){knowView();return}KZ.i++;if(KZ.i<10){showK();return}
     KZ.over=true;const b=store.get('kbest',0);if(KZ.score>b)store.set('kbest',KZ.score);$('prog').style.width='100%';
     $('card').innerHTML=`<div class="res"><p style="margin:0">نتيجتك</p><p class="big" style="color:var(--goldL)">${ar(KZ.score)} / ١٠</p><p style="margin:0">أفضل نتيجة: ${ar(Math.max(b,KZ.score))}</p></div><p class="duaL" style="color:var(--ink);background:var(--card);text-align:start">لا تنسَ صاحب هذا التطبيق وأهله من دعوة بظهر الغيب: بالهداية والتوفيق والمغفرة والرزق.</p>`;$('area').innerHTML='';$('fb').innerHTML='';$('knext').textContent='اختبار جديد';return}
@@ -698,10 +731,16 @@ document.addEventListener('change',e=>{
 
 $('foot').innerHTML=`<p style="margin:0 0 8px;font-size:15px;color:var(--ink)">أعدّه: <b>مسلم في طريق الهداية</b> — نسأل الله القبول.</p><b>المصادر</b><br>نص المصحف بالرسم العثماني (رواية حفص) من <a href="https://quranenc.com/ar/home">موسوعة القرآن الكريم QuranEnc</a> عبر حزمة quran-json. التفسير الميسّر من إعداد نخبة من أساتذة التفسير في <a href="https://qurancomplex.gov.sa/">مجمع الملك فهد لطباعة المصحف الشريف</a>، عبر بيانات <a href="https://qul.tarteel.ai/resources/tafsir/38">QUL</a>. ترقيم الصفحات والأجزاء على مصحف المدينة من حزمة quran-meta. التلاوة آية بآية بصوت الشيخ علي جابر من <a href="https://everyayah.com/">EveryAyah</a>. يُحفظ تقدّمك على هذا الجهاز فقط.<br><button class="fbtn" id="fbOpen">✉ أرسل ملاحظة أو مشكلة</button>`;
 streak();
+$('langSel').value=LANG;$('langSel').addEventListener('change',e=>{store.set('lang',e.target.value);const u=new URL(location.href);u.searchParams.delete('lang');location.href=u.pathname+u.hash;setTimeout(()=>location.reload(),50)});
 (async()=>{
   try{
     const el=$('loadMsg');el.dataset.t='جارٍ تحميل نص المصحف…';
     [Q,M]=await Promise.all([getJSON('quran.json',el),getJSON('meta.json')]);
+    if(LANG!=='ar'){try{const all=await getJSON('i18n.json');I18=all[LANG]||null}catch(e){I18=null}}
+    {const nm=Q.map(x=>x[0]).sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|');
+     NAMERE={sura:new RegExp('(سورة )('+nm+')(?=$|[\\s:—،)])','g'),whole:new RegExp('^('+nm+')$'),opt:/^\{n\}\. (.+)$/,ref:new RegExp('^('+nm+') \\{n\\}(.*)$')};
+     NAMERE.opt=new RegExp('^\\{n\\}\\. ('+nm+')$')}
+    i18nStart();
     for(let s=0;s<114;s++)C.push(C[s]+Q[s][2].length);
     route();
   }catch(err){$('loadMsg').textContent='تعذّر تحميل نص المصحف. أعد تحميل الصفحة.'}
