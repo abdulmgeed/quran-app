@@ -255,7 +255,7 @@ function touch(){const days=store.get('days',[]),k=dkey();if(!days.includes(k)){
 function streak(){const days=new Set(store.get('days',[]));let n=0;const d=new Date();if(!days.has(dkey(d)))d.setDate(d.getDate()-1);while(days.has(dkey(d))){n++;d.setDate(d.getDate()-1)}$('streak').textContent=ar(n)}
 
 /* ---------- اللغات ---------- */
-const LANG=(()=>{try{const u=new URLSearchParams(location.search).get('lang');if(u)return u}catch(e){}return store.get('lang','ar')})();
+const LANGS=['ar','en','ur','bn','hi','so','am'];const LANG=(()=>{try{const u=new URLSearchParams(location.search).get('lang');if(LANGS.includes(u))return u}catch(e){}const sv=store.get('lang',null);if(LANGS.includes(sv))return sv;try{for(const l of (navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''])){const c=String(l).toLowerCase().split('-')[0];if(LANGS.includes(c))return c}}catch(e){}return 'ar'})();
 document.documentElement.lang=LANG;document.documentElement.dir=['en','bn','so','hi','am'].includes(LANG)?'ltr':'rtl';
 let I18=null,TRN=null,NAMERE=null;const COLLECT=new Set(),COLLECTING=location.search.includes('collect');
 const DIG={ar:'٠١٢٣٤٥٦٧٨٩',en:'0123456789',ur:'۰۱۲۳۴۵۶۷۸۹',bn:'০১২৩৪৫৬৭৮৯',so:'0123456789',hi:'0123456789',am:'0123456789'};
