@@ -11,7 +11,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@700&family=Reem+Kufi:wght@600&family=Noto+Kufi+Arabic:wght@700&family=Tajawal:wght@400;500;800&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+Bengali:wght@400;500;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@700&family=Reem+Kufi:wght@600&family=Noto+Kufi+Arabic:wght@700&family=Tajawal:wght@400;500;800&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+Bengali:wght@400;500;800&family=Noto+Sans+Devanagari:wght@400;500;800&family=Noto+Sans+Ethiopic:wght@400;500;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: هادئ ووقور ومشجّع، بلا وعود ولا اشتراكات
    IDEA: مكتبة بطاقات مذهّبة مثل غلاف المصحف، كل بطاقة باب لقسم
@@ -32,7 +32,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 [hidden]{display:none!important}
 .q,.ka,.passage,.tiles.q{direction:rtl}.opt.q{text-align:right}
 :lang(ur) body{font-family:"Noto Nastaliq Urdu",Tajawal,serif;line-height:2.1}
-:lang(bn) body{font-family:"Noto Sans Bengali",Tajawal,sans-serif}
+:lang(bn) body{font-family:"Noto Sans Bengali",Tajawal,sans-serif}:lang(hi) body{font-family:"Noto Sans Devanagari",Tajawal,sans-serif}:lang(am) body{font-family:"Noto Sans Ethiopic",Tajawal,sans-serif}
 .lang{min-height:40px;border-radius:20px;border:1px solid rgba(227,199,125,.5);background:var(--navy);color:#f4ecd8;padding:0 8px;font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -55,7 +55,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
   <button class="back" id="back" hidden><span class="bkt">الرئيسية</span></button>
   <a class="brand" href="#home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 4a11 11 0 1 0 9 17A9 9 0 1 1 15 4z" fill="#e3c77d"/></svg><span class="bt">رحلتي مع القرآن</span></a>
   <button class="lang" id="themeBtn" type="button" style="min-width:40px;cursor:pointer;font-size:17px" aria-label="النمط: تلقائي" title="النمط: تلقائي">◐</button>
-  <select class="lang" id="langSel" aria-label="Language" data-noi18n><option value="ar">العربية</option><option value="en">English</option><option value="ur">اردو</option><option value="bn">বাংলা</option></select>
+  <select class="lang" id="langSel" aria-label="Language" data-noi18n><option value="ar">العربية</option><option value="en">English</option><option value="ur">اردو</option><option value="bn">বাংলা</option><option value="hi">हिन्दी</option><option value="so">Soomaali</option><option value="am">አማርኛ</option></select>
   <span class="pill" title="أيام متتالية فيها نشاط"><b id="streak">٠</b><i style="font-style:normal">يوم متتالٍ</i></span>
 </div></header>
 
@@ -249,16 +249,16 @@ const store={get(k,d){try{const v=localStorage.getItem('rq_'+k);return v==null?d
 const dkey=d=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const parseD=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
 const dayDiff=(a,b)=>Math.round((parseD(b)-parseD(a))/864e5);
-const fmtD=d=>d.toLocaleDateString({ar:'ar-SA-u-ca-gregory',en:'en-GB',ur:'ur-PK',bn:'bn-BD'}[LANG]||'ar-SA-u-ca-gregory',{weekday:'short',day:'numeric',month:'short'});
+const fmtD=d=>d.toLocaleDateString({ar:'ar-SA-u-ca-gregory',en:'en-GB',ur:'ur-PK',bn:'bn-BD',so:'so-SO',hi:'hi-IN-u-nu-latn',am:'am-ET'}[LANG]||'ar-SA-u-ca-gregory',{weekday:'short',day:'numeric',month:'short'});
 function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2200)}
 function touch(){const days=store.get('days',[]),k=dkey();if(!days.includes(k)){days.push(k);store.set('days',days.slice(-400))}streak()}
 function streak(){const days=new Set(store.get('days',[]));let n=0;const d=new Date();if(!days.has(dkey(d)))d.setDate(d.getDate()-1);while(days.has(dkey(d))){n++;d.setDate(d.getDate()-1)}$('streak').textContent=ar(n)}
 
 /* ---------- اللغات ---------- */
 const LANG=(()=>{try{const u=new URLSearchParams(location.search).get('lang');if(u)return u}catch(e){}return store.get('lang','ar')})();
-document.documentElement.lang=LANG;document.documentElement.dir=(LANG==='en'||LANG==='bn')?'ltr':'rtl';
+document.documentElement.lang=LANG;document.documentElement.dir=['en','bn','so','hi','am'].includes(LANG)?'ltr':'rtl';
 let I18=null,TRN=null,NAMERE=null;const COLLECT=new Set(),COLLECTING=location.search.includes('collect');
-const DIG={ar:'٠١٢٣٤٥٦٧٨٩',en:'0123456789',ur:'۰۱۲۳۴۵۶۷۸۹',bn:'০১২৩৪৫৬৭৮৯'};
+const DIG={ar:'٠١٢٣٤٥٦٧٨٩',en:'0123456789',ur:'۰۱۲۳۴۵۶۷۸۹',bn:'০১২৩৪৫৬৭৮৯',so:'0123456789',hi:'0123456789',am:'0123456789'};
 const toDig=t=>{const D=DIG[LANG]||DIG.ar;return String(t).replace(/[٠-٩0-9]/g,c=>{const v='٠١٢٣٤٥٦٧٨٩'.indexOf(c);return D[v>=0?v:+c]})};
 const HASAR=/[ء-ي]/;
 function tname(nm){if(!I18||LANG==='ur'||LANG==='ar')return nm;const i=Q?Q.findIndex(x=>x[0]===nm):-1;return i>=0&&I18.n?I18.n[i]:nm}
@@ -453,7 +453,7 @@ const rcName=()=>I(RC[rcKey()][1]);
 const rcOptions=()=>Object.entries(RC).map(([k,[,n]])=>`<option value="${k}"${rcKey()===k?' selected':''}>${n}</option>`).join('');
 
 /* ---------- أدوات التاريخ والتحية ---------- */
-const LOC={ar:'ar-SA',en:'en-GB',ur:'ur-PK',bn:'bn-BD'};
+const LOC={ar:'ar-SA',en:'en-GB',ur:'ur-PK',bn:'bn-BD',so:'so-SO',hi:'hi-IN',am:'am-ET'};
 function hijri(d,o){try{return new Intl.DateTimeFormat((LOC[LANG]||'ar-SA')+'-u-ca-islamic-umalqura',o||{day:'numeric',month:'long',year:'numeric'}).format(d||new Date())}catch(e){return''}}
 function hijriDay(d){try{return +new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric'}).format(d||new Date())}catch(e){return 0}}
 function greg(d){try{return(d||new Date()).toLocaleDateString((LOC[LANG]||'ar-SA')+'-u-ca-gregory',{weekday:'long',day:'numeric',month:'long'})}catch(e){return''}}
@@ -525,10 +525,10 @@ const CITIES=[['مكة المكرمة',21.4225,39.8262],['المدينة الم�
 const METHODS=[['UmmAlQura','أم القرى'],['MuslimWorldLeague','رابطة العالم الإسلامي'],['Karachi','جامعة العلوم الإسلامية بكراتشي'],['Egyptian','الهيئة المصرية العامة للمساحة'],['Dubai','دبي']];
 let ADH=null,PTIMER=null;
 function loadAdhan(){return ADH?Promise.resolve(ADH):new Promise((res,rej)=>{const s=document.createElement('script');s.src='adhan.min.js';s.onload=()=>{ADH=window.adhan;res(ADH)};s.onerror=rej;document.head.appendChild(s)})}
-function pSet(){const def=(LANG==='ur'||LANG==='bn')?{m:'Karachi',h:1}:{m:'UmmAlQura',h:0};return Object.assign(def,store.get('pset',{}))}
+function pSet(){const def=(LANG==='ur'||LANG==='bn'||LANG==='hi')?{m:'Karachi',h:1}:(LANG==='so'||LANG==='am')?{m:'MuslimWorldLeague',h:0}:{m:'UmmAlQura',h:0};return Object.assign(def,store.get('pset',{}))}
 function pTimes(loc,d){const A=ADH,S=pSet(),p=A.CalculationMethod[S.m]();if(S.h)p.madhab=A.Madhab.Hanafi;return new A.PrayerTimes(new A.Coordinates(loc.lat,loc.lng),d||new Date(),p)}
 const PN=[['fajr','الفجر'],['sunrise','الشروق'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']];
-const fT=d=>d.toLocaleTimeString((LOC[LANG]||'ar-SA')+'-u-nu-'+(LANG==='en'?'latn':LANG==='bn'?'beng':LANG==='ur'?'arabext':'arab'),{hour:'numeric',minute:'2-digit'});
+const fT=d=>d.toLocaleTimeString((LOC[LANG]||'ar-SA')+'-u-nu-'+(LANG==='bn'?'beng':LANG==='ur'?'arabext':LANG==='ar'?'arab':'latn'),{hour:'numeric',minute:'2-digit'});
 function nextPrayer(loc){const now=new Date();let t=pTimes(loc,now);for(const [k,n] of PN){if(k!=='sunrise'&&t[k]>now)return[n,t[k]]}const tm=new Date(now);tm.setDate(tm.getDate()+1);t=pTimes(loc,tm);return['الفجر',t.fajr]}
 function left(ms){const m=Math.max(0,Math.round(ms/60000)),h=Math.floor(m/60);return h?I('{n} س {n} د').replace(/\{n\}/,toDig(h)).replace(/\{n\}/,toDig(m%60)):I('{n} دقيقة').replace('{n}',toDig(m))}
 async function prayerView(){
@@ -561,12 +561,12 @@ async function shareImg(text,ref,quran){
   const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#22306a');g.addColorStop(1,'#0f1838');x.fillStyle=g;x.fillRect(0,0,W,H);
   x.globalAlpha=.07;x.strokeStyle='#e3c77d';x.lineWidth=2;for(let yy=60;yy<H;yy+=120)for(let xx=60;xx<W;xx+=120){x.save();x.translate(xx,yy);for(let r=0;r<2;r++){x.rotate(Math.PI/4*r);x.strokeRect(-30,-30,60,60)}x.restore()}x.globalAlpha=1;
   x.strokeStyle='#e3c77d';x.lineWidth=4;x.strokeRect(40,40,W-80,H-80);x.lineWidth=1.5;x.strokeRect(58,58,W-116,H-116);
-  x.fillStyle='#e3c77d';x.font='800 34px Tajawal';x.textAlign='center';x.direction='rtl';x.fillText('۞  رحلتي مع القرآن  ۞',W/2,130);
+  x.fillStyle='#e3c77d';x.font='800 34px Tajawal, "Noto Sans Devanagari", "Noto Sans Ethiopic", sans-serif';x.textAlign='center';x.direction='rtl';x.fillText('۞  رحلتي مع القرآن  ۞',W/2,130);
   const words=text.split(/\s+/);let fs=64,lines;
   const wrap=()=>{x.font=`${fs}px "Amiri Quran", Amiri, serif`;lines=[];let cur='';for(const w of words){const t=cur?cur+' '+w:w;if(x.measureText(t).width>W-200&&cur){lines.push(cur);cur=w}else cur=t}if(cur)lines.push(cur)};
   do{wrap();if(lines.length*fs*1.9<H-420)break;fs-=4}while(fs>30);
   const lh=fs*1.9,y0=(H-lines.length*lh)/2+fs*.6;x.fillStyle='#fdf8ea';lines.forEach((l,i)=>x.fillText(l,W/2,y0+i*lh));
-  x.fillStyle='#e3c77d';x.font='500 32px Tajawal';x.fillText(ref,W/2,H-170);x.fillStyle='#cfc6b0';x.font='26px Tajawal';x.fillText('rehlati-quran.vercel.app',W/2,H-110);
+  x.fillStyle='#e3c77d';x.font='500 32px Tajawal, "Noto Sans Devanagari", "Noto Sans Ethiopic", sans-serif';x.fillText(ref,W/2,H-170);x.fillStyle='#cfc6b0';x.font='26px Tajawal, "Noto Sans Devanagari", "Noto Sans Ethiopic", sans-serif';x.fillText('rehlati-quran.vercel.app',W/2,H-110);
   const blob=await new Promise(r=>c.toBlob(r,'image/png'));const file=new File([blob],'rehlati-quran.png',{type:'image/png'});
   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:I('رحلتي مع القرآن')});return}}catch(e){if(e&&e.name==='AbortError')return}
   const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='rehlati-quran.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast(I('حُفظت الصورة'));
@@ -653,7 +653,7 @@ function kquizView(){
   const Z=KQZ;
   if(Z.i>=Z.qs.length){const pass=Z.sc>=7,best=Math.max(store.get('kqBest',0),Z.sc);store.set('kqBest',best);
     $('view').innerHTML=`<section class="sec kidsec"><h1>اختبار قصص القرآن</h1><div class="kdone">${pass?'أحسنت! ':''}<span>نتيجتك:</span> <span data-noi18n>${toDig(Z.sc)}</span> <span>من</span> <span data-noi18n>${toDig(Z.qs.length)}</span></div>
-    ${pass?`<div class="cardx"><h3>شهادة تفوّق</h3><p class="ref">اكتب اسم الطفل لتصدر الشهادة:</p><input class="chip" id="cName" maxlength="40" value="${esc(store.get('kname',''))}" placeholder="${I('اسم الطفل')}" style="width:100%"><button class="go" id="cMake" data-ct="kq">إصدار الشهادة</button></div>`:'<p class="ref">تحتاج ٧ إجابات صحيحة للحصول على الشهادة. اقرأ القصص مرة أخرى ثم حاول من جديد.</p><a class="chip" href="#stories">→ قصص القرآن للأطفال</a>'}
+    ${pass?`<div class="cardx"><h3>شهادة تفوّق</h3><p class="ref">اكتب اسم الطفل لتصدر الشهادة:</p><input class="chip" id="cName" maxlength="40" value="${esc(store.get('kname',''))}" placeholder="${I('اسم الطفل')}" style="width:100%"><p class="lbl">الطفل</p><div class="row"><button class="chip" data-kg="m" aria-pressed="${store.get('kgender','m')==='m'}">ولد</button><button class="chip" data-kg="f" aria-pressed="${store.get('kgender','m')==='f'}">بنت</button></div><button class="go" id="cMake" data-ct="kq">إصدار الشهادة</button></div>`:'<p class="ref">تحتاج ٧ إجابات صحيحة للحصول على الشهادة. اقرأ القصص مرة أخرى ثم حاول من جديد.</p><a class="chip" href="#stories">→ قصص القرآن للأطفال</a>'}
     <div class="prow" style="margin-top:12px"><button class="chip" id="kqAgain">اختبار جديد</button></div></section>`;
     $('kqAgain').onclick=()=>{KQZ=null;kquizView()};return}
   const x=Z.qs[Z.i];
@@ -670,14 +670,14 @@ async function certImg(name,title,line){
   x.globalAlpha=.08;x.strokeStyle='#a87d1e';x.lineWidth=2;for(let yy=70;yy<H;yy+=110)for(let xx=70;xx<W;xx+=110){x.save();x.translate(xx,yy);for(let r=0;r<2;r++){x.rotate(Math.PI/4*r);x.strokeRect(-26,-26,52,52)}x.restore()}x.globalAlpha=1;
   x.strokeStyle='#14204a';x.lineWidth=18;x.strokeRect(30,30,W-60,H-60);x.strokeStyle='#c9a24a';x.lineWidth=4;x.strokeRect(62,62,W-124,H-124);x.lineWidth=1.5;x.strokeRect(76,76,W-152,H-152);
   x.textAlign='center';x.direction=document.documentElement.dir==='ltr'?'ltr':'rtl';
-  x.fillStyle='#a87d1e';x.font='800 34px Tajawal';x.fillText('۞  '+I('رحلتي مع القرآن')+'  ۞',W/2,170);
-  x.fillStyle='#14204a';x.font='700 92px Amiri, Tajawal';x.fillText(title,W/2,300);
-  x.fillStyle='#5a4a30';x.font='500 40px Tajawal';x.fillText(I('تُمنح هذه الشهادة إلى'),W/2,420);
-  x.fillStyle='#1f5a45';x.font='700 110px Amiri, Tajawal';x.fillText(name,W/2,560);
-  x.fillStyle='#5a4a30';x.font='500 40px Tajawal';x.fillText(line,W/2,680);
-  x.fillStyle='#a87d1e';x.font='700 46px Amiri, Tajawal';x.fillText(I('بارك الله فيك وزادك علمًا'),W/2,800);
-  x.fillStyle='#7a6a50';x.font='32px Tajawal';x.fillText(new Date().toLocaleDateString((LOC[LANG]||'ar-SA')+'-u-ca-gregory',{day:'numeric',month:'long',year:'numeric'})+'  •  '+hijri(),W/2,920);
-  x.font='26px Tajawal';x.fillText('rehlati-quran.vercel.app',W/2,1000);
+  x.fillStyle='#a87d1e';x.font='800 34px Tajawal, "Noto Sans Devanagari", "Noto Sans Ethiopic", sans-serif';x.fillText('۞  '+I('رحلتي مع القرآن')+'  ۞',W/2,170);
+  x.fillStyle='#14204a';x.font='700 92px Amiri, Tajawal, "Noto Sans Devanagari", "Noto Sans Ethiopic", sans-serif';x.fillText(title,W/2,300);
+  x.fillStyle='#5a4a30';x.font='500 40px Tajawal, "Noto Sans Devanagari", "Noto Sans Ethiopic", sans-serif';const fem=store.get('kgender','m')==='f';x.fillText(I(fem?'تُمنح هذه الشهادة للبطلة':'تُمنح هذه الشهادة للبطل'),W/2,420);
+  x.fillStyle='#1f5a45';x.font='700 110px Amiri, Tajawal, "Noto Sans Devanagari", "Noto Sans Ethiopic", sans-serif';x.fillText(name,W/2,560);
+  x.fillStyle='#5a4a30';x.font='500 40px Tajawal, "Noto Sans Devanagari", "Noto Sans Ethiopic", sans-serif';x.fillText(line,W/2,680);
+  x.fillStyle='#a87d1e';x.font='700 46px Amiri, Tajawal, "Noto Sans Devanagari", "Noto Sans Ethiopic", sans-serif';x.fillText(I(fem?'بارك الله فيكِ وزادكِ علمًا':'بارك الله فيك وزادك علمًا'),W/2,800);
+  x.fillStyle='#7a6a50';x.font='32px Tajawal, "Noto Sans Devanagari", "Noto Sans Ethiopic", sans-serif';x.fillText(new Date().toLocaleDateString((LOC[LANG]||'ar-SA')+'-u-ca-gregory',{day:'numeric',month:'long',year:'numeric'})+'  •  '+hijri(),W/2,920);
+  x.font='26px Tajawal, "Noto Sans Devanagari", "Noto Sans Ethiopic", sans-serif';x.fillText('rehlati-quran.vercel.app',W/2,1000);
   const blob=await new Promise(r=>c.toBlob(r,'image/png'));const file=new File([blob],'certificate.png',{type:'image/png'});
   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:title});return}}catch(e){if(e&&e.name==='AbortError')return}
   const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='certificate.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast(I('حُفظت الشهادة'));
@@ -1095,7 +1095,7 @@ function kidsView(){
   $('view').innerHTML=`<section class="sec kidsec"><h1>حفظ القرآن للأطفال</h1><p class="lead">اسمع الآية بصوت الشيخ علي جابر، ثم ردّدها بعده في وقت الترديد. كرّرها حتى تحفظها، ثم اضغط «حفظتها» لتأخذ نجمة.</p>
   <p class="lbl">اختر السورة</p><div class="row">${KS.map(x=>{const g=(K.st[x]||[]).length,t=Q[x-1][2].length;return`<button class="kchip" data-ks="${x}" aria-pressed="${x===s}">${esc(sname(x))}${g?`<small>${g===t?'★ تمّت':ar(g)+'/'+ar(t)}</small>`:''}</button>`}).join('')}</div>
   <div class="kstars" aria-label="النجوم">${Array.from({length:n},(_,k)=>got.has(k+1)?'★':'<i>★</i>').join('')}</div>
-  ${all?`<div class="kdone">ما شاء الله! حفظت سورة ${esc(sname(s))} كاملة ★</div><div class="cardx"><h3>شهادة حفظ</h3><input class="chip" id="cName" maxlength="40" value="${esc(store.get('kname',''))}" placeholder="${I('اسم الطفل')}" style="width:100%"><button class="go" id="cMake" data-ct="${s}">إصدار شهادة حفظ السورة</button></div><p class="duaL">لا تنسَ صاحب هذا التطبيق وأهله من دعوة بظهر الغيب: بالهداية والتوفيق والمغفرة والرزق.</p>`:''}
+  ${all?`<div class="kdone">ما شاء الله! حفظت سورة ${esc(sname(s))} كاملة ★</div><div class="cardx"><h3>شهادة حفظ</h3><input class="chip" id="cName" maxlength="40" value="${esc(store.get('kname',''))}" placeholder="${I('اسم الطفل')}" style="width:100%"><p class="lbl">الطفل</p><div class="row"><button class="chip" data-kg="m" aria-pressed="${store.get('kgender','m')==='m'}">ولد</button><button class="chip" data-kg="f" aria-pressed="${store.get('kgender','m')==='f'}">بنت</button></div><button class="go" id="cMake" data-ct="${s}">إصدار شهادة حفظ السورة</button></div><p class="duaL">لا تنسَ صاحب هذا التطبيق وأهله من دعوة بظهر الغيب: بالهداية والتوفيق والمغفرة والرزق.</p>`:''}
   <div class="kcard"><span class="kn">${ar(a)}</span> <span class="ref">من ${ar(n)} — سورة ${esc(sname(s))}</span>
    ${a===1&&s!==1&&s!==9?`<p class="q" style="font-size:22px;margin:6px 0 0">${esc(txt(1,1))}</p>`:''}
    <p class="ka">${words.map((w,k)=>`<span class="kw${show(k)?'':' h'}" data-kw="${k}">${esc(w)}</span>`).join(' ')}</p>
@@ -1176,6 +1176,7 @@ document.addEventListener('click',async e=>{
   /* المرحلة ٣ */
   if(t.dataset.avt){const el=$('avT');el.dataset.tab=t.dataset.avt;avPanel(+el.dataset.id,t.dataset.avt);return}
   /* المرحلة ٤ */
+  if(t.dataset.kg){store.set('kgender',t.dataset.kg);document.querySelectorAll('[data-kg]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.kg===t.dataset.kg));return}
   if(t.dataset.mp){store.set('mpage',+t.dataset.mp);location.hash='#mushaf';return}
   if(t.dataset.srz){const R=store.get('srs',{});srAdd(R,+t.dataset.srz);store.set('srs',R);toast(I('أُضيفت إلى المراجعة'));return}
   if(t.dataset.fl!=null){store.set('feel',+t.dataset.fl);feelView();return}
@@ -1263,7 +1264,7 @@ $('langSel').value=LANG;$('langSel').addEventListener('change',e=>{store.set('la
   try{
     const el=$('loadMsg');el.dataset.t='جارٍ تحميل نص المصحف…';
     [Q,M]=await Promise.all([getJSON('quran.json',el),getJSON('meta.json')]);
-    if(LANG!=='ar'){try{const all=await getJSON('i18n.json');I18=all[LANG]||null}catch(e){I18=null}}
+    if(LANG!=='ar'){try{I18=await getJSON('i18n_'+LANG+'.json')}catch(e){I18=null}}
     {const nm=Q.map(x=>x[0]).sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|');
      NAMERE={sura:new RegExp('(سورة )('+nm+')(?=$|[\\s:—،)])','g'),whole:new RegExp('^('+nm+')$'),opt:/^\{n\}\. (.+)$/,ref:new RegExp('^('+nm+') \\{n\\}(.*)$')};
      NAMERE.opt=new RegExp('^\\{n\\}\\. ('+nm+')$')}
