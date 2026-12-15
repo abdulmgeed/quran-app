@@ -46,14 +46,16 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .top{background:var(--navy) var(--pat);color:#f4ecd8;border-bottom:2px solid var(--goldL)}
 .top .wrap{display:flex;align-items:center;gap:10px;min-height:64px;padding-block:8px}
 .brand{flex:1;display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:inherit;text-decoration:none}
-.brand svg{flex:none}.bt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}@media(max-width:520px){.bkt{display:none}.brand{font-size:16px}.lang{padding:0 4px}}.brand{white-space:nowrap}@media(max-width:440px){.brand{font-size:17px}.pill i{display:none}.back{padding:0 10px}}
+.brand svg{flex:none}.bt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.back:not([hidden])+.brand .bt{display:none}.back:not([hidden])+.brand .bsec{display:inline}.bsec{display:none;overflow:hidden;text-overflow:ellipsis;max-width:100%}@media(min-width:521px){.back:not([hidden])+.brand .bt{display:inline}.back:not([hidden])+.brand .bsec{display:none}}
+@media(max-width:520px){.back:not([hidden])~.pill,.back:not([hidden])+.brand svg{display:none}.back:not([hidden])+.brand{font-size:15px;min-width:0}}
+@media(max-width:520px){.bkt{display:none}.brand{font-size:16px}.lang{padding:0 4px}}.brand{white-space:nowrap}@media(max-width:440px){.brand{font-size:17px}.pill i{display:none}.back{padding:0 10px}}
 .pill{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(227,199,125,.35);border-radius:20px;padding:4px 12px;font-size:14px;white-space:nowrap}
 .pill b{color:var(--goldL);font-size:17px}
 .back{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid rgba(227,199,125,.5);background:none;cursor:pointer;color:#f4ecd8;white-space:nowrap}
 </style>
 <header class="top"><div class="wrap">
   <button class="back" id="back" hidden><span class="bkt">الرئيسية</span></button>
-  <a class="brand" href="#home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 4a11 11 0 1 0 9 17A9 9 0 1 1 15 4z" fill="#e3c77d"/></svg><span class="bt">رحلتي مع القرآن</span></a>
+  <a class="brand" href="#home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 4a11 11 0 1 0 9 17A9 9 0 1 1 15 4z" fill="#e3c77d"/></svg><span class="bt">رحلتي مع القرآن</span><span class="bsec" id="bsec"></span></a>
   <button class="lang" id="themeBtn" type="button" style="min-width:40px;cursor:pointer;font-size:17px" aria-label="النمط: تلقائي" title="النمط: تلقائي">◐</button>
   <select class="lang" id="langSel" aria-label="Language" data-noi18n><option value="ar">العربية</option><option value="en">English</option><option value="ur">اردو</option><option value="bn">বাংলা</option><option value="hi">हिन्दी</option><option value="so">Soomaali</option><option value="am">አማርኛ</option></select>
   <span class="pill" title="أيام متتالية فيها نشاط"><b id="streak">٠</b><i style="font-style:normal">يوم متتالٍ</i></span>
@@ -176,30 +178,31 @@ body.playing{padding-bottom:84px}
 
 .gh{display:flex;align-items:center;gap:8px;font-size:18px;margin:24px 0 10px;color:var(--gold)}.gh::after{content:"";flex:1;height:1px;background:linear-gradient(to left,var(--gold),transparent)}[dir=ltr] .gh::after{background:linear-gradient(to right,var(--gold),transparent)}.gh>span{font-family:"Amiri Quran",serif;font-size:20px}
 :lang(ar) .gh,:lang(ar) .greet{font-family:"Reem Kufi",Tajawal,sans-serif}:lang(ar) .mih h1,:lang(ar) .sec h1{font-family:Amiri,Tajawal,serif}
-.pill b,.tbtn b,.zn b,.big,.kn,td.n,.steps .dot,.hd,.nf{font-family:"Noto Kufi Arabic",Tajawal,sans-serif}
+.pill b,.tbtn b,.zn b,.big,.kn,td.n,.steps .dot,.hd,.nf,#streak,#score,.kdone,#tN,.tstat b,.mno b,.kstars,.chip small{font-family:"Noto Kufi Arabic",Tajawal,sans-serif}
 .mih{margin:16px 0 4px;padding:10px;border-radius:200px 200px 22px 22px/120px 120px 22px 22px;background:linear-gradient(var(--navy),var(--navy2));box-shadow:0 18px 40px -26px rgba(10,20,50,.8)}
 .mi{border:1.5px solid rgba(227,199,125,.55);border-radius:190px 190px 16px 16px/112px 112px 16px 16px;padding:34px 18px 18px;text-align:center;color:#f4ecd8;background-image:var(--pat);}
-.greet{margin:0;color:var(--goldL);font-size:18px}.hd{margin:4px 0 6px;font-size:13.5px;color:#cfc6b0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.hd .dot{color:var(--goldL)}
+.greet{margin:0;color:var(--goldL);font-size:18px}.hd{margin:4px 0 14px;font-size:13.5px;color:#cfc6b0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.hd .dot{color:var(--goldL)}
 .mih h1{font-size:clamp(28px,6vw,44px);margin:4px 0 10px;line-height:1.2;color:#fff}
 .mayah{display:block;text-decoration:none;color:#fdf8ea;margin:0 auto 10px;max-width:560px;padding:10px 14px;border-top:1px solid rgba(227,199,125,.35);border-bottom:1px solid rgba(227,199,125,.35)}
 .mayah .q{display:block;font-size:clamp(19px,4.6vw,23px);line-height:2}.mayah .ref{color:var(--goldL)}
-.wird{display:grid;gap:6px;max-width:560px;margin:8px auto 0;text-align:start}.wdt{margin:0 0 2px;color:var(--goldL);font-weight:800;font-size:14px;text-align:center}
+.wird{display:grid;gap:6px;max-width:560px;margin:8px auto 0;text-align:start}@media(min-width:760px){.wird{grid-template-columns:1fr 1fr;max-width:760px}.wird .wdt{grid-column:1/-1}}.wdt{margin:0 0 2px;color:var(--goldL);font-weight:800;font-size:14px;text-align:center}
 .wi{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.07);color:#f4ecd8;text-decoration:none;font-size:14.5px}.wi b{color:var(--goldL);width:20px;text-align:center}.wi.ok{background:rgba(95,207,149,.15)}.wi.ok b{color:#5fcf95}
 .passage{border:3px double var(--gold)!important;position:relative}
 .sh{position:relative;background:linear-gradient(var(--navy),var(--navy2));color:var(--goldL)!important;border:2px solid var(--gold)!important;border-radius:999px!important}.sh::before,.sh::after{content:"۞";position:absolute;top:50%;transform:translateY(-50%);font-family:"Amiri Quran",serif;color:var(--goldL)}.sh::before{inset-inline-start:14px}.sh::after{inset-inline-end:14px}
-.hm{display:grid;gap:6px;margin:10px 0}.hmr{display:grid;grid-template-columns:64px 1fr;gap:8px;align-items:center}.hml{font-size:12.5px;color:var(--mute)}.hmr .heat{margin:0}
+.hm{display:grid;gap:6px;margin:10px 0}.hmr{display:grid;grid-template-columns:72px 1fr;gap:8px;align-items:center}.hml{font-size:12.5px;color:var(--mute);white-space:nowrap}.hmr .heat{margin:0}
 .hleg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute)}.hleg>span{display:flex;align-items:center;gap:5px}.hleg i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--line)}.hleg i.d{background:var(--gold)}.hleg i.t{outline:2px solid var(--navy2)}
 .rcs{max-width:100%;background:none;border:0;color:var(--goldL);font-size:12.5px;padding:0}.rcs option{color:#000}
 .zw .zx{margin:6px 6px 0}.sun h3{display:flex;gap:8px;align-items:center}.si{color:var(--gold);font-family:"Amiri Quran",serif}
 .back::before{content:"→ "}[dir=ltr] .back::before{content:"← "}.avtabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 6px}.gw{margin:6px 0;display:grid;gap:4px}.gw dt{font-size:20px;color:var(--gold);margin-top:6px}.gw dd{margin:0 0 4px;font-family:Amiri,serif;font-size:17px;line-height:1.9}.asb{font-family:Amiri,serif;font-size:17px;line-height:2;margin:6px 0;max-height:60vh;overflow:auto}.warn{background:#fff4dc;border:1px solid #e9c46a;color:#6b4a10;border-radius:10px;padding:8px 12px;font-size:14px}.src{display:block;margin-top:8px;color:var(--mute)}.mts{border-top:1px dashed var(--line);padding-top:6px;margin-top:6px}.mtn{color:var(--gold);font-weight:700;margin:4px 0}.mta{margin:4px 0}.mta .q,.mtu .q{font-size:19px}.mta.cur .q{background:var(--paper);border-radius:6px;padding:0 4px}.mtu{margin:4px 0 8px;padding-inline-start:18px}.abd summary{cursor:pointer;list-style:none}.abd summary .q{font-size:19px}
 .instbar{position:fixed;inset-inline:10px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px;border-radius:16px;background:var(--card);color:var(--ink);border:1.5px solid var(--gold);box-shadow:0 12px 30px -10px rgba(0,0,0,.45);max-width:560px;margin:auto;animation:ibIn .35s ease}.instbar img{border-radius:10px;flex:none}.instbar .ib{flex:1;min-width:180px;display:grid;gap:2px;font-size:14px}.instbar .ia{display:flex;gap:6px;margin-inline-start:auto}.instbar .go{margin:0;padding:8px 16px;width:auto;text-decoration:none;display:inline-flex;align-items:center}body.playing .instbar{bottom:calc(84px + env(safe-area-inset-bottom))}@keyframes ibIn{from{transform:translateY(20px);opacity:0}}
 .inst summary{list-style:none;cursor:pointer}.inst summary h3{margin:0}.isteps{margin:8px 0;padding-inline-start:22px;display:grid;gap:8px}.isteps li{line-height:1.7}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]):not([data-theme=emerald]) #hero svg{filter:brightness(.78) saturate(.85)}}:root[data-theme=dark] #hero svg{filter:brightness(.78) saturate(.85)}
 .mhead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 14px;margin:8px 0;border-radius:999px;background:linear-gradient(var(--navy),var(--navy2));color:var(--goldL);font-size:14px;border:1.5px solid var(--gold)}
 .mpage .passage{min-height:50vh}.mnav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0}.mno{color:var(--mute);font-size:14px}
 .feelg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:10px 0}.fch{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}.fch span{font-size:24px}.fch[aria-pressed=true]{border-color:var(--gold);background:var(--paper)}
 .fm{margin-top:12px}.srs h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.chip.ok2{border-color:#2f8f5a;color:#1f7a4d}.chip.no2{border-color:#c0563b;color:#a8442c}
 .nxt{text-align:center;margin:12px 0}.zq{font-family:"Amiri Quran",serif;font-size:20px;line-height:2.1}.zq .num{font-size:15px;color:var(--gold)}.pt2 tr.nowp th,.pt2 tr.nowp td{color:var(--gold);font-weight:800;background:var(--paper)}.pt2 th,.pt2 td{font-size:17px;padding:10px}.qib{text-align:center}.qib svg{width:min(70vw,240px);height:auto}
-.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tgrid>.tl:last-child:nth-child(odd){grid-column:1/-1}@media(min-width:760px){.tgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.tgrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.tgrid>.tl:last-child:nth-child(odd){grid-column:auto}}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tgrid>.tl:last-child:nth-child(odd){grid-column:1/-1}@media(min-width:760px){.tgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.tgrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.tgrid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.tgrid>.tl:last-child:nth-child(odd){grid-column:auto}}
 .tl{display:flex;align-items:center;gap:10px;padding:12px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:inherit;min-height:76px;transition:transform .15s,border-color .15s}
 .tl:hover{transform:translateY(-2px);border-color:var(--gold)}.tl:hover svg{filter:drop-shadow(0 0 6px rgba(227,199,125,.75))}
 .tl svg{flex:none;width:44px;height:44px}
@@ -226,7 +229,7 @@ body.playing{padding-bottom:84px}
 .tbtn svg{position:absolute;inset:0;width:100%;height:100%}
 .tbtn span{position:relative;display:grid;place-items:center}.tbtn b{font-size:clamp(46px,13vw,68px);line-height:1}.tbtn small{font-size:15px;color:var(--mute)}
 body.flash::after{content:"";position:fixed;inset:0;background:var(--gold);opacity:0;pointer-events:none;animation:fl .6s;z-index:30}@keyframes fl{20%{opacity:.35}100%{opacity:0}}
-.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--navy);color:#f4ecd8;padding:10px 18px;border-radius:20px;font-size:15px;z-index:9}
+.toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));inset-inline-start:16px;max-width:min(80vw,340px);background:var(--navy);color:#f4ecd8;padding:8px 14px;border-radius:14px;font-size:13.5px;z-index:70;pointer-events:none;box-shadow:0 8px 20px -8px rgba(0,0,0,.5);opacity:.96}body.playing .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
 </style>
 <footer class="wrap foot" id="foot"></footer>
 <div class="toast" id="toast" hidden></div>
@@ -646,7 +649,7 @@ async function feelView(){
   $('view').innerHTML=`<section class="sec"><h1>بماذا تشعر الآن؟</h1><p class="lead">اختر ما تشعر به، وتأمّل آيات من كتاب الله مع معناها من التفسير الميسّر.</p>
   <div class="feelg">${FEEL.map(([n,e],i)=>`<button class="fch" data-fl="${i}" aria-pressed="${i===fi}"><span aria-hidden="true">${e}</span>${n}</button>`).join('')}</div>${body}
   <p class="ref" style="margin-top:12px">اختيار الآيات للتذكير والتأمل فقط، والمعنى من التفسير الميسّر.</p></section>`;
-  if(fi!=null&&FEEL[fi]){const t=await loadT(null);FEEL[fi][2].forEach(([s,a,b],k)=>{const el=$('fT'+k);if(el)el.textContent=Array.from({length:b-a+1},(_,j)=>t[s-1][a+j-1]).join(' ')})}
+  if(fi!=null&&FEEL[fi]){const t=await loadT(null);FEEL[fi][2].forEach(([s,a,b],k)=>{const el=$('fT'+k);if(el)el.textContent=[...new Set(Array.from({length:b-a+1},(_,j)=>t[s-1][a+j-1]))].join(' ')})}
   touch();
 }
 
@@ -695,16 +698,17 @@ async function avPanel(id,tab){
   const el=$('avT');if(!el)return;const [s,a]=fromId(id);el.dataset.id=id;tab=tab||'t';
   const tabs=[['t','التفسير'],['g','معاني الكلمات'],['a','سبب النزول'],['m','المتشابهات']];
   el.innerHTML=`<div class="avtabs" role="tablist">${tabs.map(([k,n])=>`<button class="chip" data-avt="${k}" aria-pressed="${k===tab}">${n}</button>`).join('')}</div><div class="tf" id="avB"><b>${esc(refTxt(s,a))}</b><span>…</span></div>`;
-  const B=$('avB'),head=`<b>${esc(refTxt(s,a))}</b>`;
+  const tok=avPanel.t=(avPanel.t||0)+1,head=`<b>${esc(refTxt(s,a))}</b>`;let B=$('avB');
+  const ok=()=>{if(tok!==avPanel.t)return false;B=$('avB');return!!B};
   try{
-  if(tab==='t'){const tt=await loadT(null);B.innerHTML=`<b>${esc(refTxt(s,a))} — التفسير الميسّر</b>${esc(tt[s-1][a-1])}`}
-  else if(tab==='g'){const G=await xd('gharib'),L=G[s-1][a-1];
-    B.innerHTML=head+(L.length?`<dl class="gw">${L.map(([w,m])=>`<dt class="q" data-noi18n>${esc(w)}</dt><dd data-noi18n>${esc(m)}</dd>`).join('')}</dl>`:`<span>لا توجد كلمات غريبة مشروحة في هذه الآية.</span>`)+`<small class="src"><span>المصدر: «السراج في بيان غريب القرآن» لمحمد بن عبد العزيز الخضيري، عبر</span> ${QP}.</small>`}
-  else if(tab==='a'){const A=await xd('asbab'),k=A.a[s+':'+a];
+  if(tab==='t'){const tt=await loadT(null);if(!ok())return;B.innerHTML=`<b>${esc(refTxt(s,a))} — التفسير الميسّر</b>${esc(tt[s-1][a-1])}`}
+  else if(tab==='g'){const G=await xd('gharib');if(!ok())return;const L=((G[s-1]||[])[a-1]||[]).filter(x=>x&&(x[0]||x[1]));
+    B.innerHTML=head+(L.length?`<dl class="gw">${L.map(([w,m])=>`<dt class="q" data-noi18n>${esc(w)}</dt><dd data-noi18n>${esc(m)}</dd>`).join('')}</dl>`:`<p class="ref" style="margin:8px 0">لا توجد كلمات غريبة مسجّلة لهذه الآية في «السراج».</p>`)+`<small class="src"><span>المصدر: «السراج في بيان غريب القرآن» لمحمد بن عبد العزيز الخضيري، عبر</span> ${QP}.</small>`}
+  else if(tab==='a'){const A=await xd('asbab');if(!ok())return;const k=A.a[s+':'+a];
     B.innerHTML=head+(k!=null?`<div class="asb" data-noi18n>${esc(A.t[k]).replace(/\n/g,'<br>')}</div><p class="warn">ينقل الواحدي الروايات بأسانيدها، وفيها الصحيح والضعيف؛ فلا يُجزم بأن هذا سبب النزول إلا بعد ثبوت الرواية عند أهل العلم.</p>`:`<span>لم يذكر الواحدي سببًا لنزول هذه الآية. وأكثر آيات القرآن نزلت ابتداءً من غير سبب خاص.</span>`)+`<small class="src"><span>المصدر: «أسباب نزول القرآن» للواحدي، عبر</span> ${QP}.</small>`}
-  else if(tab==='m'){const S=await xd('mutash'),gs=S.a[s+':'+a]||[];
+  else if(tab==='m'){const S=await xd('mutash');if(!ok())return;const gs=S.a[s+':'+a]||[];
     B.innerHTML=head+(gs.length?gs.map(g=>{const [n,L]=S.g[g];return`<div class="mts"><p class="mtn" data-noi18n>${esc(n)}</p>${L.map(([ss,aa])=>`<p class="mta${ss===s&&aa===a?' cur':''}"><span class="q" data-noi18n>${esc(txt(ss,aa))}</span> <small class="ref">سورة ${esc(sname(ss))} ${ar(aa)}</small></p>`).join('')}</div>`}).join(''):`<span>لا توجد متشابهات مسجّلة لهذه الآية.</span>`)+`<small class="src"><span>المصدر: بيانات المتشابهات في</span> ${QP}.</small>`}
-  }catch(e){B.innerHTML=head+'<span>تعذّر التحميل. تحقق من الاتصال وحاول مرة أخرى.</span>'}
+  }catch(e){if(ok())B.innerHTML=head+'<span>تعذّر التحميل. تحقق من الاتصال وحاول مرة أخرى.</span>'}
 }
 /* صفحة المتشابهات حسب السورة */
 async function mutashView(){
@@ -783,7 +787,7 @@ function home(){
   <h1>ابدأ رحلتك مع القرآن</h1>
   <a class="mayah" href="#daily"><span class="q">${esc(dtx)} <span class="num">﴿${ar(da)}﴾</span></span><span class="ref">آية اليوم — سورة ${esc(sname(ds))}</span></a>
   ${items.length?`<div class="wird"><p class="wdt">وردك الآن</p>${items.join('')}</div>`:''}</div></section>
-  ${GROUPS.map(([g,ks])=>`<h2 class="gh"><span>۞</span> ${g}</h2><div class="tgrid${ks.length<=2?' two':''}">${ks.map(k=>`<a class="tl" href="#${k}">${ICON[k]}<span>${T[k][0]}<small>${T[k][1]}</small></span></a>`).join('')}</div>`).join('')}
+  ${GROUPS.map(([g,ks])=>`<h2 class="gh"><span>۞</span> ${g}</h2><div class="tgrid${ks.length<=2?' two':ks.length===3?' three':''}">${ks.map(k=>`<a class="tl" href="#${k}">${ICON[k]}<span>${T[k][0]}<small>${T[k][1]}</small></span></a>`).join('')}</div>`).join('')}
   <section class="dua"><h2>دعوة بظهر الغيب</h2><p>إن انتفعت بهذا التطبيق، فلا تنسَ صاحبه وأهله من دعائك:</p><p class="dq">اللهم اهدِه وأهلَه، ووفّقهم لما تحب وترضى، واغفر لهم، وارزقهم من حيث لا يحتسبون.</p><small>ودعوة المسلم لأخيه بظهر الغيب مستجابة، وعند رأسه ملَك يقول: آمين، ولك بمثل (رواه مسلم).</small></section>`;
 }
 
@@ -1179,7 +1183,7 @@ $('fbForm').addEventListener('submit',async e=>{e.preventDefault();const msg=$('
 
 /* ---------- التوجيه والأحداث ---------- */
 const VIEWS={home,complete:()=>{if(!QZ)QZ={set:{mode:store.get('qmode','complete'),scope:store.get('qscope','amma')}};quizView()},know:knowView,daily:dailyView,prophets:()=>prophetsView(),ret:retView,ramadan:ramView,hifz:hifzView,kids:kidsView,stories:storiesView,morning:()=>zikrView('morning'),evening:()=>zikrView('evening'),duas:()=>{DG={g:DG.g};duasView()},tasbih:tasbihView,daynight:dayNightView,install:installView,mutash:mutashView,asbab:asbabView,mushaf:()=>mushafView(),review:reviewView,feel:feelView,kquiz:()=>{KQZ=null;kquizView()},ruqyah:ruqyahView,sunan:sunanView,prayer:prayerView,settings:settingsView};
-function route(){if(!AU.paused)stopP();const k=(location.hash||'#home').slice(1);clearInterval(PTIMER);if(/^surah-\d+$/.test(k)&&+k.slice(6)>=1&&+k.slice(6)<=114){$('back').hidden=false;$('hero').hidden=true;surahView(+k.slice(6));window.scrollTo(0,0);return}if(/^story-\d+$/.test(k)&&STO[+k.slice(6)]){$('back').hidden=false;$('hero').hidden=true;SQ={};storyView(+k.slice(6));return}$('back').hidden=!VIEWS[k]||k==='home';const hk=k.startsWith('story-')?null:k;$('hero').hidden=!(hk&&hk!=='home'&&ART[hk]);$('hero').innerHTML=(hk&&hk!=='home'&&ART[hk])?ART[hk]():'';(VIEWS[k]||home)();window.scrollTo(0,0)}
+function route(){if(!AU.paused)stopP();const k=(location.hash||'#home').slice(1);try{const sc=SECS.find(x=>x[0]===k);let tt=(SUB[k]&&SUB[k][0])||(sc&&sc[1])||'';if(/^surah-\d+$/.test(k))tt='سورة '+sname(+k.slice(6));else if(/^story-\d+$/.test(k)&&STO[+k.slice(6)])tt=STO[+k.slice(6)].t;$('bsec').textContent=tt}catch(e){}clearInterval(PTIMER);if(/^surah-\d+$/.test(k)&&+k.slice(6)>=1&&+k.slice(6)<=114){$('back').hidden=false;$('hero').hidden=true;surahView(+k.slice(6));window.scrollTo(0,0);return}if(/^story-\d+$/.test(k)&&STO[+k.slice(6)]){$('back').hidden=false;$('hero').hidden=true;SQ={};storyView(+k.slice(6));return}$('back').hidden=!VIEWS[k]||k==='home';const hk=k.startsWith('story-')?null:k;$('hero').hidden=!(hk&&hk!=='home'&&ART[hk]);$('hero').innerHTML=(hk&&hk!=='home'&&ART[hk])?ART[hk]():'';(VIEWS[k]||home)();window.scrollTo(0,0)}
 window.addEventListener('hashchange',()=>{if(Q)route()});
 
 document.addEventListener('click',async e=>{
