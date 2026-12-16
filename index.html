@@ -900,7 +900,7 @@ async function hadithOne(id){
     ${tr?`<p class="htr" data-noi18n>${esc(tr)}</p>`:''}
     <div class="hbadges"><span class="hb"><span>الدرجة:</span> <b data-noi18n>${esc(h.grade||'')}</b></span><span class="hb"><span>التخريج:</span> <b data-noi18n>${esc(h.attribution||'')}</b></span></div>
     <div class="prow"><button class="chip" id="hShare">↗ شارك كصورة</button><button class="chip" id="hCopy">نسخ الحديث</button></div>
-    ${h.explanation?`<h2 class="gh"><span>۞</span> الشرح</h2><p class="hexp" data-noi18n>${esc(h.explanation).replace(/\n/g,'<br>')}</p>`:''}
+    ${h.explanation?`<h2 class="gh"><span>۞</span> شرح الحديث</h2><p class="hexp" data-noi18n>${esc(h.explanation).replace(/\n/g,'<br>')}</p>`:''}
     ${hints.length?`<h2 class="gh"><span>۞</span> من فوائد الحديث</h2><ul class="hhints">${hints.map(x=>`<li data-noi18n>${esc(x)}</li>`).join('')}</ul>`:''}
     ${wm.length?`<h2 class="gh"><span>۞</span> معاني الكلمات</h2><dl class="gw">${wm.map(x=>`<dt data-noi18n>${esc(x.word)}</dt><dd data-noi18n>${esc(x.meaning||'')}</dd>`).join('')}</dl>`:''}
     ${ar_&&h.reference?`<h2 class="gh"><span>۞</span> المراجع</h2><p class="ref" data-noi18n>${esc(h.reference).replace(/\n/g,'<br>')}</p>`:''}
