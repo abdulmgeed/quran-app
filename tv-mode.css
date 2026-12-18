@@ -24,7 +24,13 @@ html.tv button,html.tv .chip,html.tv .go,html.tv select,html.tv .qc,html.tv a.fb
 html.tv .chip,html.tv .qc{padding-inline:18px}
 html.tv .prow,html.tv .row,html.tv .tfbooks,html.tv .wrapRow{gap:14px!important}
 html.tv .tgrid{gap:18px}
-html.tv .tl{min-height:96px}
+html.tv .tl{min-height:96px;min-width:280px}
+/* شبكة البطاقات: عرض أدنى 280px، والبطاقة الوحيدة في قسمها بعرض عمودين */
+html.tv .tgrid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))!important}
+html.tv .tgrid>.tl,html.tv .tgrid>.tl:last-child:nth-child(odd){grid-column:auto}
+html.tv .tgrid.five>.tl:first-child{grid-column:span 2!important}
+html.tv .tgrid.one{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))!important}
+html.tv .tgrid.one>.tl{grid-column:span 2!important}
 html.tv .ref,html.tv small,html.tv .lead{color:var(--mute)}
 html.tv .q,html.tv .ayah{font-size:1.25em}
 html.tv .passage{font-size:1.15em;line-height:2.4}
