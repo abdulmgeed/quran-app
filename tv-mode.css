@@ -43,7 +43,8 @@ html.tv .player{inset-inline:5vw!important;bottom:4vh!important}
 html.tv #pPlay{min-width:72px;min-height:72px;font-size:32px}
 html.tv .toast{inset-inline-start:5vw;bottom:5vh}
 html.tv .shm{padding:4vh 5vw}
-html.tv .instbar{display:none!important}
+html.tv .instbar,html.tv a[href="#install"],html.tv #ibHow,html.tv #instNow{display:none!important}
+html.tv :is(a[href],button,select,summary,[tabindex="0"]){scroll-margin-top:calc(var(--tvh,0px) + 24px);scroll-margin-bottom:24px}
 
 /* صفحة فحص الوضع */
 html.tv .tvt{width:100%;border-collapse:collapse;margin-top:12px}

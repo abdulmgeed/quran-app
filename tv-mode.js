@@ -55,13 +55,29 @@ function go(el){
   if(!el)return false;
   try{el.focus({preventScroll:true})}catch(e){el.focus()}
   if(D.activeElement!==el){el.setAttribute('tabindex','0');el.focus({preventScroll:true})}
-  el.scrollIntoView({block:'center',inline:'nearest',behavior:RM?'auto':'smooth'});
+  reveal(el);
   return true;
+}
+/* ارتفاع الشريط العلوي الثابت (أزرار الأقسام) حتى لا يغطي العنصر المركّز */
+function stickyH(){
+  let h=0;D.querySelectorAll('.qnav').forEach(n=>{if(vis(n)&&getComputedStyle(n).position==='sticky'){const r=n.getBoundingClientRect();h=Math.max(h,r.height)}});
+  H.style.setProperty('--tvh',h+'px');return h;
+}
+function reveal(el){
+  if(dialog()&&dialog().contains(el)){el.scrollIntoView({block:'nearest'});return}
+  const r=el.getBoundingClientRect(),top=stickyH()+24;
+  const pl=D.getElementById('player'),bot=(pl&&!pl.hidden?pl.getBoundingClientRect().height+24:24);
+  const room=innerHeight-top-bot;
+  const want=r.height>=room?top:top+(room-r.height)/2;
+  const dy=r.top-want;
+  if(Math.abs(dy)>2)scrollBy({top:dy,behavior:RM?'auto':'smooth'});
 }
 function primary(){
   const dlg=dialog();
   if(dlg){const l=list(dlg);return l.find(e=>e.id!=='shX'&&e.matches('.go,button'))||l[0]}
   const v=D.getElementById('view')||D.body;
+  const h=(location.hash||'#home').slice(1);
+  if(h==='home'||h===''){const t=[...v.querySelectorAll('.tgrid .tl')].find(vis);if(t)return t}
   const tries=['.opt:not([disabled])','#kqNext','#next:not([hidden])','.lis','.go','.tl,.hcat','a[href],button,select,[tabindex="0"]'];
   for(const s of tries){const el=[...v.querySelectorAll(s)].find(vis);if(el)return el}
   return list(D)[0];
@@ -117,6 +133,7 @@ D.addEventListener('focusin',e=>{if(!dialog()||!dialog().contains(e.target))last
 
 D.addEventListener('keydown',e=>{
   const k=e.key,a=D.activeElement;
+  if(DIRS[k]||k==='Enter')want=false;
   const dir=DIRS[k];
   if(dir){
     e.preventDefault();
@@ -182,12 +199,14 @@ D.addEventListener('click',e=>{
 });
 
 /* ---------- عند فتح صفحة ---------- */
-let want=false,wantT=0,moT=0;
-addEventListener('hashchange',()=>{sessionStorage.setItem('rq_tvnav','1');want=true;wantT=Date.now();setTimeout(settle,90)});
+let want=true,wantT=Date.now(),wantMax=8000,moT=0; /* عند البداية: انتظر حتى تُرسم الصفحة ثم ركّز على أول بطاقة */
+addEventListener('hashchange',()=>{sessionStorage.setItem('rq_tvnav','1');want=true;wantT=Date.now();wantMax=1500;setTimeout(settle,90)});
 function settle(){
   tabify();syncDialog();
-  if(want&&Date.now()-wantT<1500){
-    const p=primary();if(p&&!dialog()){go(p);if(D.activeElement===p)want=false}
+  if(want&&Date.now()-wantT<wantMax){
+    const v=D.getElementById('view'),p=primary();
+    if(p&&!dialog()&&v&&v.contains(p)){go(p);if(D.activeElement===p)want=false}
+    else if(lost()&&p)go(p);
     return;
   }
   want=false;
@@ -195,7 +214,7 @@ function settle(){
 }
 new MutationObserver(()=>{clearTimeout(moT);moT=setTimeout(settle,70)}).observe(D.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
 D.body.setAttribute('data-tv','1');
-setTimeout(()=>{tabify();if(lost())go(primary())},300);
+setTimeout(settle,300);
 /* التركيز لا يضيع إذا نُقر خارج العناصر */
 D.addEventListener('mousedown',()=>{},true);
 
