@@ -38,6 +38,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script>(function(){try{var u=new URLSearchParams(location.search).get("tv"),ss=sessionStorage;if(u==="1")ss.setItem("rq_tv","1");else if(u==="0")ss.removeItem("rq_tv");if(ss.getItem("rq_tv")==="1"||/ShashtiTV/i.test(navigator.userAgent)){document.documentElement.classList.add("tv");document.write('<link rel="stylesheet" href="tv-mode.css"><script src="tv-mode.js" defer><\/script>')}}catch(e){}})();</script>
 <script>try{const t=JSON.parse(localStorage.getItem("rq_theme")||"null");if(t==="light"||t==="dark"||t==="emerald")document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -1337,6 +1338,7 @@ const VIEWS={home,complete:()=>{if(!QZ)QZ={set:{mode:store.get('qmode','complete
 let NAVID=0;
 function route(){NAVID++;if(!AU.paused)stopP();if(SHS||($('shModal')&&!$('shModal').hidden))shClose();const k=(location.hash||'#home').slice(1);try{const sc=SECS.find(x=>x[0]===k);let tt=(SUB[k]&&SUB[k][0])||(sc&&sc[1])||'';if(/^surah-\d+$/.test(k))tt='سورة '+sname(+k.slice(6));else if(/^story-\d+$/.test(k)&&STO[+k.slice(6)])tt=STO[+k.slice(6)].t;else if(/^hadith-/.test(k))tt='الأحاديث النبوية';$('bsec').textContent=tt}catch(e){}clearInterval(PTIMER);if(/^hadith-c-\d+$/.test(k)){$('back').hidden=false;$('hero').hidden=true;hadithCat(k.slice(9));window.scrollTo(0,0);return}if(/^hadith-\d+$/.test(k)){$('back').hidden=false;$('hero').hidden=true;hadithOne(k.slice(7));window.scrollTo(0,0);return}if(/^surah-\d+$/.test(k)&&+k.slice(6)>=1&&+k.slice(6)<=114){$('back').hidden=false;$('hero').hidden=true;surahView(+k.slice(6));window.scrollTo(0,0);return}if(/^story-\d+$/.test(k)&&STO[+k.slice(6)]){$('back').hidden=false;$('hero').hidden=true;SQ={};storyView(+k.slice(6));return}$('back').hidden=!VIEWS[k]||k==='home';const hk=k.startsWith('story-')?null:k;$('hero').hidden=!(hk&&hk!=='home'&&ART[hk]);$('hero').innerHTML=(hk&&hk!=='home'&&ART[hk])?ART[hk]():'';(VIEWS[k]||home)();window.scrollTo(0,0)}
 window.addEventListener('hashchange',()=>{if(Q)route()});
+if(document.documentElement.classList.contains('tv'))window.RQ={VIEWS,route,PL,playCur,stopP,fbClose,shClose,au:()=>AU,ready:()=>!!Q};
 
 document.addEventListener('click',async e=>{
   if(e.target.id==='fbModal'){fbClose();return}

@@ -1,0 +1,53 @@
+/* وضع التلفزيون — يُحمَّل فقط عند تفعيل الوضع، وكل القواعد تحت html.tv */
+html.tv{--tvf:#f2c14e;--mute:#cbbfa3;scroll-behavior:auto}
+html.tv:not([data-theme=dark]){--mute:#4f4535}
+html.tv body{padding:3vh 5vw 6vh;line-height:1.75}
+/* شاشة 1080p بكثافة 1: تكبير موحّد ليصبح النص الأساسي ≈24px (على شاشات 960px المنطقية يكون كبيراً أصلاً) */
+@media (min-width:1280px){html.tv body{zoom:1.41}html.tv .wrap{max-width:1240px}}
+@media (max-width:1279px){html.tv body{font-size:20px}}
+html.tv body::before{display:none}
+html.tv *,html.tv *::before,html.tv *::after{animation:none!important}
+
+/* التركيز: واضح من ٣ أمتار */
+html.tv :focus{outline:none}
+html.tv :focus-visible,html.tv .tvf{outline:4px solid var(--tvf)!important;outline-offset:3px;box-shadow:0 0 0 9px rgba(242,193,78,.28),0 12px 28px rgba(0,0,0,.45)!important;transform:scale(1.06);position:relative;z-index:5;transition:transform .15s ease,box-shadow .15s ease}
+html.tv .av:focus-visible,html.tv .av.tvf,html.tv .kw:focus-visible,html.tv .kw.tvf{transform:none;background:rgba(242,193,78,.28);border-radius:8px}
+html.tv .tl:focus-visible,html.tv .hcat:focus-visible{border-color:var(--gold)}
+html.tv .tl:focus-visible svg{filter:drop-shadow(0 0 6px rgba(227,199,125,.75))}
+html.tv .qc:focus-visible,html.tv .chip:focus-visible{background:var(--paper);color:var(--ink)}
+html.tv .zsh{opacity:1}
+html.tv .opt:focus-visible{transform:scale(1.04)}
+@media (prefers-reduced-motion:reduce){html.tv :focus-visible,html.tv .tvf{transform:none!important;transition:none!important}}
+
+/* تصميم ١٠ أقدام */
+html.tv button,html.tv .chip,html.tv .go,html.tv select,html.tv .qc,html.tv a.fbtn{min-height:48px}
+html.tv .chip,html.tv .qc{padding-inline:18px}
+html.tv .prow,html.tv .row,html.tv .tfbooks,html.tv .wrapRow{gap:14px!important}
+html.tv .tgrid{gap:18px}
+html.tv .tl{min-height:96px}
+html.tv .ref,html.tv small,html.tv .lead{color:var(--mute)}
+html.tv .q,html.tv .ayah{font-size:1.25em}
+html.tv .passage{font-size:1.15em;line-height:2.4}
+html.tv .opts{display:grid!important;grid-template-columns:1fr 1fr!important;gap:16px!important}
+html.tv .opt{min-height:72px}
+html.tv .zl,html.tv .hlist{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+html.tv .hlist{padding-inline-start:0;list-style:none}
+html.tv .hlist li{border:1.5px solid var(--line);border-radius:14px;background:var(--card)}
+html.tv .hlist a{display:block;padding:12px 16px}
+
+/* لا كتابة في وضع التلفزيون */
+html.tv #fbOpen,html.tv #fbModal,html.tv .qs,html.tv #mNum,html.tv #shDed,html.tv #qNone{display:none!important}
+
+/* الشريط الصوتي والنوافذ داخل الهامش الآمن */
+html.tv .player{inset-inline:5vw!important;bottom:4vh!important}
+html.tv #pPlay{min-width:72px;min-height:72px;font-size:32px}
+html.tv .toast{inset-inline-start:5vw;bottom:5vh}
+html.tv .shm{padding:4vh 5vw}
+html.tv .instbar{display:none!important}
+
+/* صفحة فحص الوضع */
+html.tv .tvt{width:100%;border-collapse:collapse;margin-top:12px}
+html.tv .tvt th,html.tv .tvt td{border-bottom:1px solid var(--line);padding:8px;text-align:start}
+html.tv .tvt .bad{color:#c0563b;font-weight:800}
+html.tv .tvt .good{color:#1f7a4d;font-weight:800}
+.tvkeys{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.tvkeys kbd{border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:var(--card)}
